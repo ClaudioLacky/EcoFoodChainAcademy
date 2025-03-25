@@ -1,8 +1,51 @@
 .header {
+    font-size: 40px;
 }
 
 .button {
+    font-size: 40px;
+    width: 120px;
+    height: 60px;
+    align-self: center;
+    justify-content: flex-start;
+    align-items: center;
+    -unity-font-style: bold;
+    background-color: rgb(120, 3, 3);
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    border-bottom-right-radius: 7px;
+    border-bottom-left-radius: 7px;
+    border-left-color: rgb(93, 0, 0);
+    border-right-color: rgb(93, 0, 0);
+    border-top-color: rgb(93, 0, 0);
+    border-bottom-color: rgb(93, 0, 0);
+    color: rgb(255, 255, 255);
 }
 
-.button {
+.button:hover {
+    font-size: 40px;
+    width: 120px;
+    height: 60px;
+    align-self: center;
+    justify-content: flex-start;
+    align-items: center;
+    -unity-font-style: bold;
+    background-color: rgb(151, 7, 7);
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    border-bottom-right-radius: 7px;
+    border-bottom-left-radius: 7px;
+    border-left-color: rgb(151, 9, 9);
+    border-right-color: rgb(151, 9, 9);
+    border-top-color: rgb(151, 9, 9);
+    border-bottom-color: rgb(151, 9, 9);
+    color: rgb(255, 255, 255);
 }
