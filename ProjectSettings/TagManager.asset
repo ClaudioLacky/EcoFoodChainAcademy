@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Alert
+  - MainMenu
   layers:
   - Default
   - TransparentFX

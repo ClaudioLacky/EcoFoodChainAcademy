@@ -11,7 +11,7 @@ public class AlertScript : MonoBehaviour
 
     private UIDocument documentAlert;       // Componente che collega l'oggetto ai documenti UXML per il rendering dell'interfaccia utente
 
-    private GameObject canvasExternal;        // Componente documento di un altro oggetto
+    private Canvas canvasExternal;        // Componente documento di un altro oggetto
 
     private Label header;                       // Componente Label del documento UXML per la finestra di Alert
 
@@ -41,6 +41,7 @@ public class AlertScript : MonoBehaviour
         buttonNo = documentAlert.rootVisualElement.Q("ButtonNo") as Button;
         buttonNo.RegisterCallback<ClickEvent>(OnButtonNo);      // Aggiunge un gestore di eventi in questo caso
                                                                 // se si clicca il bottone genera un evento
+        documentAlert.rootVisualElement.style.display = DisplayStyle.None;
     }
 
     /// <summary>
@@ -65,7 +66,7 @@ public class AlertScript : MonoBehaviour
     /// Imposta il documento di un altro oggetto
     /// </summary>
     /// <param name="document">Documento dell'altro oggetto</param>
-    public void SetCanvas(GameObject canvas)
+    public void SetCanvas(Canvas canvas)
     {
         canvasExternal = canvas;
     }
@@ -95,7 +96,7 @@ public class AlertScript : MonoBehaviour
     private void OnButtonNo(ClickEvent evt)
     {
         documentAlert.rootVisualElement.style.display = DisplayStyle.None;      // Rende non visibile l'interfaccia dell'alert
-        canvasExternal.SetActive(true);   // Rende visibile l'interfaccia prima dell'alert
+        canvasExternal.gameObject.SetActive(true);   // Rende visibile l'interfaccia prima dell'alert
 
     }
 
