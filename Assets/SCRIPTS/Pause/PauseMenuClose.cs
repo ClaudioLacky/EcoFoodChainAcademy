@@ -3,15 +3,17 @@ using UnityEngine.UI;
 
 public class PauseMenuClose : MonoBehaviour
 {
+    public GameObject textPanel;
+    public GameObject backgroundPanel;
+
     void Start()
     {
-        // Aggiunge un listener al pulsante per chiudere il pannello
-        GetComponent<Button>().onClick.AddListener(HidePanel);
+        GetComponent<Button>().onClick.AddListener(ClosePanels);
     }
 
-    void HidePanel()
+    void ClosePanels()
     {
-        // Disattiva il pannello su cui si trova il pulsante
-        transform.parent.gameObject.SetActive(false);
+        textPanel.SetActive(false);
+        backgroundPanel.SetActive(false);
     }
 }

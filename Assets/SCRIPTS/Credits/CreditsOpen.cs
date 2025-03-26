@@ -3,16 +3,24 @@ using UnityEngine.UI;
 
 public class CreditsOpen : MonoBehaviour
 {
-    public GameObject panel; // Il pannello contenente il testo scorrevole
+    public GameObject textPanel;
+    public GameObject backgroundPanel;
+    public RectTransform textTransform;
+    private Vector3 startPosition;
 
     void Start()
     {
-        panel.SetActive(false); // Nasconde il pannello all'inizio
+        textPanel.SetActive(false);
+        backgroundPanel.SetActive(false);
+        startPosition = textTransform.anchoredPosition;
+
         GetComponent<Button>().onClick.AddListener(ShowText);
     }
 
     void ShowText()
     {
-        panel.SetActive(true);
+        textPanel.SetActive(true);
+        backgroundPanel.SetActive(true);
+        textTransform.anchoredPosition = startPosition;
     }
 }

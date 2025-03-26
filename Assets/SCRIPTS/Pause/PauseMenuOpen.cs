@@ -3,16 +3,19 @@ using UnityEngine.UI;
 
 public class PauseMenuOpen : MonoBehaviour
 {
-    public GameObject panel; // Il pannello contenente il testo scorrevole
+    public GameObject textPanel;
+    public GameObject backgroundPanel;
 
     void Start()
     {
-        panel.SetActive(false); // Nasconde il pannello all'inizio
+        textPanel.SetActive(false);
+        backgroundPanel.SetActive(false);
         GetComponent<Button>().onClick.AddListener(ShowText);
     }
 
     void ShowText()
     {
-        panel.SetActive(true);
+        textPanel.SetActive(true);
+        backgroundPanel.SetActive(true);
     }
 }
