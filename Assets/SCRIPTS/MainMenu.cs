@@ -11,7 +11,11 @@ public class MainMenu : MonoBehaviour
         private Canvas canvas;
         private UIDocument documentAlert;
 
-        private void Awake()
+    //permette di caricare la scena quando si fa clic sul pulsante "Simulazione" direttamente dall'inspector di Unity
+       [Header("inserisci il nome della scena da caricare quando premi il pulsante \"Simulazione\" ")]
+       [SerializeField] public string ScenaPerLaSimulazione;
+
+    private void Awake()
     {
           GameObject canvasObj = GameObject.FindGameObjectWithTag("MainMenu");
                  if (canvasObj != null)
@@ -27,7 +31,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadScene("SimulatorScene");
+        SceneManager.LoadScene(ScenaPerLaSimulazione);
     }
 
     public void ExitGame()
