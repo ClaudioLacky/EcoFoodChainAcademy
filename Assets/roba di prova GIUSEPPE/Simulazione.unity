@@ -1962,7 +1962,7 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_IsOn: 0
+  m_IsOn: 1
 --- !u!1 &593950539
 GameObject:
   m_ObjectHideFlags: 0
@@ -2391,6 +2391,7 @@ GameObject:
   - component: {fileID: 669918824}
   - component: {fileID: 669918825}
   - component: {fileID: 669918826}
+  - component: {fileID: 669918827}
   m_Layer: 0
   m_Name: "Men\xF9Controller"
   m_TagString: Untagged
@@ -2466,6 +2467,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   "TestoPercentualeLuminosit\xE0": {fileID: 310611225}
   "SliderLuminosit\xE0": {fileID: 829878493}
+--- !u!114 &669918827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669918821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb94a8553ec8e3b4e85ea522e78f524d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DropdownRisoluzione: {fileID: 691625580}
 --- !u!1 &691625578
 GameObject:
   m_ObjectHideFlags: 0
@@ -2570,7 +2584,19 @@ MonoBehaviour:
       m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 669918827}
+        m_TargetAssemblyTypeName: CambiaRisoluzione, Assembly-CSharp
+        m_MethodName: SetResolution
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &691625581
 MonoBehaviour:
@@ -5760,7 +5786,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 14.08
   m_Viewport: {fileID: 1311742430}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 1835041094}
@@ -6742,10 +6768,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 669918825}
-        m_TargetAssemblyTypeName: MostraPercentualeVolume, Assembly-CSharp
-        m_MethodName: ApplicaVolume
-        m_Mode: 1
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: CambiaRisoluzione, Assembly-CSharp
+        m_MethodName: SetResolution
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

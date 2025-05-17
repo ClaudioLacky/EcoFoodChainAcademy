@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
 
     //permette di caricare la scena quando si fa clic sul pulsante "Simulazione" direttamente dall'inspector di Unity
        [Header("inserisci il nome della scena da caricare quando premi il pulsante \"Simulazione\" ")]
-       [SerializeField] public string ScenaPerLaSimulazione;
+        public string ScenaPerLaSimulazione;
 
     private void Awake()
     {
