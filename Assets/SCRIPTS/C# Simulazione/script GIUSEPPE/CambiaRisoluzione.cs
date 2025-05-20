@@ -35,11 +35,11 @@ public class CambiaRisoluzione : MonoBehaviour
         DropdownRisoluzione.RefreshShownValue(); // Aggiorna il dropdown per mostrare il valore corrente
     }
 
-    public void SetResolution(int resolutionIndex) // Metodo per cambiare la risoluzione
+    public void SetResolution() // Metodo per cambiare la risoluzione
     {
         // Cambia la risoluzione in base all'indice selezionato
-        Resolution risoluzione = risoluzioni[resolutionIndex];
-        Screen.SetResolution(risoluzione.width, risoluzione.height,FullScreenMode.FullScreenWindow); // Imposta la risoluzione
+        Resolution risoluzione = risoluzioni[DropdownRisoluzione.value];
+        Screen.SetResolution(risoluzione.width, risoluzione.height,FullScreenMode.FullScreenWindow,risoluzione.refreshRateRatio); // Imposta la risoluzione
     }
 }
 

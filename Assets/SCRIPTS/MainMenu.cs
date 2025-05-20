@@ -14,6 +14,9 @@ public class MainMenu : MonoBehaviour
     //permette di caricare la scena quando si fa clic sul pulsante "Simulazione" direttamente dall'inspector di Unity
        [Header("inserisci il nome della scena da caricare quando premi il pulsante \"Simulazione\" ")]
         public string ScenaPerLaSimulazione;
+    //permette di caricare la scena quando si fa clic sul pulsante "Opzioni" direttamente dall'inspector di Unity
+       [Header("inserisci il nome della scena da caricare quando premi il pulsante \"Opzioni\" ")]
+        public string ScenaDelleOpzioini;
 
     private void Awake()
     {
@@ -33,6 +36,13 @@ public class MainMenu : MonoBehaviour
     {
         SceneManager.LoadScene(ScenaPerLaSimulazione);
     }
+
+    public void GoOption()
+    {
+        SceneManager.LoadScene(ScenaDelleOpzioini);
+    }
+
+
 
     public void ExitGame()
     {

@@ -9,10 +9,10 @@ EditorBuildSettings:
     path: Assets/SCENES/MenuScene.unity
     guid: 67582164a7004164ba63911d4c0798fc
   - enabled: 1
-    path: Assets/roba di prova GIUSEPPE/Simulazione.unity
+    path: Assets/SCENES/Simulazione.unity
     guid: 13513d8c5975d4e4fa448498ada1e128
   - enabled: 0
-    path: Assets/SCENES/SimulatorScene.unity
+    path: Assets/Da Eliminare/SimulatorScene.unity
     guid: 915ce5b9801a9e2459effe3d5b933c33
   - enabled: 0
     path: Assets/SCENES/GameScene.unity
