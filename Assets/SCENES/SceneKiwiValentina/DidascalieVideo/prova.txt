@@ -1,0 +1,6 @@
+0.0|5.0|Benvenuto nel video
+5.0|10.0|Questo è un esempio di sottotitoli
+10.0|15.0|Vediamo come è un campo di kiwi
+15.0|10.0|Non so che dire
+20.0|25.0|Non sono preparato
+25.0|30.0|Veditela tu!
