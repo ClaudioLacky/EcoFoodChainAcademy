@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/SCENES/KiwiVideosScene.unity
     guid: 99e022dceaae69a49a93ce0e2ff54a06
+  - enabled: 1
+    path: Assets/SCENES/SceneAziendaGiuseppe/ScenaAzienda.unity
+    guid: b7108321f632a36409a080916b27aca7
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

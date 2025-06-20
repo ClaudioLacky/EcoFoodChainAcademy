@@ -10,12 +10,12 @@ public class PremiEscPerPausa : MonoBehaviour
     void Update()
     {
 
-        // Se il tasto Escape viene premuto attiva il menù di pausa
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
+            // Se il tasto Escape viene premuto attiva il menù di pausa
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
 
-            MenuPausa.SetActive(true);
+                MenuPausa.SetActive(true);
 
-        }
+            }
     }
 }

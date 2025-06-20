@@ -17,7 +17,7 @@ public class PremiESCperUscireDalVideo : MonoBehaviour
     void Update()
     {
         // Se il tasto Escape viene premuto, disattiva/attiva gli elementi specificati
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Return))
         {
             primoElemento.SetActive(false);
             secondoElemento.SetActive(false);
