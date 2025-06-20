@@ -4,6 +4,7 @@ using UnityEngine.Video;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 public class StreamingVideoPlayer : MonoBehaviour
 {
@@ -26,11 +27,16 @@ public class StreamingVideoPlayer : MonoBehaviour
     public TMP_Text subtitleText;
     public TextAsset subtitlesItaliano;
     public TextAsset subtitlesEnglish;
-    public AudioSource subtitleAudio;
 
-    private Dictionary<double, string> currentSubtitles;
-    private Dictionary<double, string> italianSubtitles;
-    private Dictionary<double, string> englishSubtitles;
+    [Header("Audio TTS")]
+    public AudioSource ttsAudioSource;
+    public AudioClip ttsItalianoClip;
+    public AudioClip ttsEnglishClip;
+
+    private List<KeyValuePair<double, string>> italianSubtitlesList;
+    private List<KeyValuePair<double, string>> englishSubtitlesList;
+    private List<KeyValuePair<double, string>> currentSubtitlesList;
+
     private bool subtitlesEnabled = true;
     private bool isItalian = true;
 
@@ -51,9 +57,10 @@ public class StreamingVideoPlayer : MonoBehaviour
         forwardButton.onClick.AddListener(() => SkipTime(10));
         rewindButton.onClick.AddListener(() => SkipTime(-10));
 
-        italianSubtitles = LoadSubtitles(subtitlesItaliano);
-        englishSubtitles = LoadSubtitles(subtitlesEnglish);
-        currentSubtitles = italianSubtitles;
+        italianSubtitlesList = LoadSubtitles(subtitlesItaliano);
+        englishSubtitlesList = LoadSubtitles(subtitlesEnglish);
+
+        currentSubtitlesList = italianSubtitlesList;
     }
 
     public void PlayVideo()
@@ -76,7 +83,8 @@ public class StreamingVideoPlayer : MonoBehaviour
         rawImage.texture = vp.texture;
         vp.Play();
 
-        // Avvia coroutine
+        PlayTTS();
+
         if (progressCoroutine != null) StopCoroutine(progressCoroutine);
         progressCoroutine = StartCoroutine(UpdateProgressBar());
 
@@ -86,25 +94,42 @@ public class StreamingVideoPlayer : MonoBehaviour
         UpdatePauseResumeButtonText();
     }
 
+    void PlayTTS()
+    {
+        if (ttsAudioSource == null) return;
+
+        ttsAudioSource.Stop();
+
+        ttsAudioSource.clip = isItalian ? ttsItalianoClip : ttsEnglishClip;
+        ttsAudioSource.time = 0;
+        ttsAudioSource.Play();
+    }
+
     public void TogglePlayPause()
     {
-        if (!videoPlayer.isPrepared)
-            return;
+        if (!videoPlayer.isPrepared) return;
 
         if (videoPlayer.isPlaying)
         {
             videoPlayer.Pause();
+            if (ttsAudioSource != null && ttsAudioSource.isPlaying)
+                ttsAudioSource.Pause();
         }
         else
         {
             videoPlayer.Play();
+            if (ttsAudioSource != null && !ttsAudioSource.isPlaying)
+                ttsAudioSource.Play();
         }
+
         UpdatePauseResumeButtonText();
     }
 
     public void StopAndHideVideo()
     {
         videoPlayer.Stop();
+        if (ttsAudioSource != null)
+            ttsAudioSource.Stop();
 
         videoPanel.SetActive(false);
         rawImage.texture = null;
@@ -136,6 +161,22 @@ public class StreamingVideoPlayer : MonoBehaviour
 
         double newTime = Mathf.Clamp((float)videoPlayer.time + seconds, 0f, (float)videoPlayer.length);
         videoPlayer.time = newTime;
+
+        if (ttsAudioSource != null && ttsAudioSource.clip != null)
+        {
+            ttsAudioSource.time = (float)newTime;
+
+            if (videoPlayer.isPlaying)
+            {
+                if (!ttsAudioSource.isPlaying)
+                    ttsAudioSource.Play();
+            }
+            else
+            {
+                if (ttsAudioSource.isPlaying)
+                    ttsAudioSource.Pause();
+            }
+        }
     }
 
     void ToggleSubtitles()
@@ -147,61 +188,66 @@ public class StreamingVideoPlayer : MonoBehaviour
     void SwitchLanguage()
     {
         isItalian = !isItalian;
-        currentSubtitles = isItalian ? italianSubtitles : englishSubtitles;
+        currentSubtitlesList = isItalian ? italianSubtitlesList : englishSubtitlesList;
+
+        if (ttsAudioSource != null)
+        {
+            float currentTime = videoPlayer.time > ttsAudioSource.clip.length ? 0f : (float)videoPlayer.time;
+            ttsAudioSource.clip = isItalian ? ttsItalianoClip : ttsEnglishClip;
+            ttsAudioSource.time = currentTime;
+            if (videoPlayer.isPlaying)
+                ttsAudioSource.Play();
+            else
+                ttsAudioSource.Pause();
+        }
     }
 
     IEnumerator SubtitleCoroutine()
     {
         while (videoPanel.activeSelf)
         {
-            if (subtitlesEnabled && videoPlayer.isPlaying)
+            if (subtitlesEnabled && currentSubtitlesList.Count > 0)
             {
                 double currentTime = videoPlayer.time;
+                string currentSubtitle = "";
 
-                string subtitleToShow = "";
-                foreach (var key in currentSubtitles.Keys)
+                for (int i = 0; i < currentSubtitlesList.Count; i++)
                 {
-                    if (key <= currentTime)
-                        subtitleToShow = currentSubtitles[key];
+                    if (currentSubtitlesList[i].Key <= currentTime)
+                    {
+                        currentSubtitle = currentSubtitlesList[i].Value;
+                    }
                     else
+                    {
                         break;
+                    }
                 }
 
-                subtitleText.text = subtitleToShow;
-
-                if (subtitleAudio != null && !string.IsNullOrEmpty(subtitleToShow))
-                {
-                    Speak(subtitleToShow);
-                }
+                subtitleText.text = currentSubtitle;
             }
             else
             {
                 subtitleText.text = "";
             }
 
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.1f);
         }
     }
 
-    void Speak(string text)
+    List<KeyValuePair<double, string>> LoadSubtitles(TextAsset file)
     {
-        Debug.Log("Speak: " + text);
-        // Implementa TTS se vuoi
-    }
-
-    Dictionary<double, string> LoadSubtitles(TextAsset file)
-    {
-        var dict = new Dictionary<double, string>();
+        var list = new List<KeyValuePair<double, string>>();
         var lines = file.text.Split('\n');
         foreach (string line in lines)
         {
             var parts = line.Split('|');
             if (parts.Length == 2 && double.TryParse(parts[0], out double time))
             {
-                dict[time] = parts[1].Trim();
+                list.Add(new KeyValuePair<double, string>(time, parts[1].Trim()));
             }
         }
-        return dict;
+
+        return list.OrderBy(pair => pair.Key).ToList();
     }
 
     IEnumerator UpdateProgressBar()
