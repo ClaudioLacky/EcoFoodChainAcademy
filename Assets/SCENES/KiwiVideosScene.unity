@@ -1374,11 +1374,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b29600b9b7f5dd94fa56b7dc6d9e49d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: 
-  videoPanel: {fileID: 14926906}
-  rawImage: {fileID: 1722067131}
-  videoPlayer: {fileID: 1510633568}
-  isPlaying: 0
 --- !u!1 &625273387
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,6 +1746,139 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 882622654}
   m_CullTransparentMesh: 1
+--- !u!1 &913241464
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 913241465}
+  - component: {fileID: 913241466}
+  m_Layer: 5
+  m_Name: TTSSource
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &913241465
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913241464}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1151172972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!82 &913241466
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913241464}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &919696688 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
@@ -1980,11 +2108,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b29600b9b7f5dd94fa56b7dc6d9e49d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/WhatsApp%20Video%202025-06-19%20at%2001.59.28.mp4
-  videoPanel: {fileID: 14926906}
-  rawImage: {fileID: 1722067131}
-  videoPlayer: {fileID: 1510633568}
-  isPlaying: 0
 --- !u!114 &1151172981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2011,7 +2134,9 @@ MonoBehaviour:
   subtitleText: {fileID: 1280235697}
   subtitlesItaliano: {fileID: 4900000, guid: dae8d6daa46671548aefd2905e1f6d84, type: 3}
   subtitlesEnglish: {fileID: 4900000, guid: d2b0584ae11398f47992fc80c643365b, type: 3}
-  subtitleAudio: {fileID: 0}
+  ttsAudioSource: {fileID: 913241466}
+  ttsItalianoClip: {fileID: 8300000, guid: e79f2629db88bbf4184f325dae1a3f2f, type: 3}
+  ttsEnglishClip: {fileID: 8300000, guid: 029a54e5fa1d4ff4298366e0fa1c6048, type: 3}
 --- !u!1 &1275838821 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
@@ -2899,20 +3024,21 @@ MonoBehaviour:
     - Clicca su X o "esc" per uscire dalla visualizzazione del video
 
     -
-    Clicca su | | o "P" per mettere in pausa il video
+    Clicca su | | o "Spacebar" per mettere in pausa il video
 
-    - Clicca su | | o "R"
-    per riprendere il video
+    - Clicca su > o
+    "Spacebar" per riprendere il video
 
-    - Clicca su << per tornare indietro di 10 s
+    - Clicca su << per tornare indietro di
+    10 s
 
-    -
-    Clicca su >> per andare avanti di 10 s
+    - Clicca su >> per andare avanti di 10 s
 
-    - Clicca su CC o "S" per attivare/disattivare
-    i sottotitoli
+    - Clicca su CC o "S"
+    per attivare/disattivare i sottotitoli
 
-    - Clicca su ITA/ENG o "L" per cambiare lingua (italiano/inglese)
+    - Clicca su ITA/ENG o "L" per cambiare
+    lingua (italiano/inglese)
 
 
 
@@ -3017,11 +3143,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b29600b9b7f5dd94fa56b7dc6d9e49d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: 
-  videoPanel: {fileID: 14926906}
-  rawImage: {fileID: 1722067131}
-  videoPlayer: {fileID: 1510633568}
-  isPlaying: 0
 --- !u!224 &1598682945 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5868577029992010512, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
@@ -3179,7 +3300,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5868577029992010512, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 913241465}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       insertIndex: -1
