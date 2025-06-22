@@ -33,6 +33,9 @@ public class StreamingVideoPlayer : MonoBehaviour
     public AudioClip ttsItalianoClip;
     public AudioClip ttsEnglishClip;
 
+    [Header("Loading Text")]
+    public TMP_Text loadingText;
+
     private List<KeyValuePair<double, string>> italianSubtitlesList;
     private List<KeyValuePair<double, string>> englishSubtitlesList;
     private List<KeyValuePair<double, string>> currentSubtitlesList;
@@ -61,6 +64,9 @@ public class StreamingVideoPlayer : MonoBehaviour
         englishSubtitlesList = LoadSubtitles(subtitlesEnglish);
 
         currentSubtitlesList = italianSubtitlesList;
+
+        if (loadingText != null)
+            loadingText.gameObject.SetActive(false);
     }
 
     public void PlayVideo()
@@ -71,6 +77,13 @@ public class StreamingVideoPlayer : MonoBehaviour
     private IEnumerator PlayVideoRoutine()
     {
         videoPanel.SetActive(true);
+
+        if (loadingText != null)
+        {
+            loadingText.text = "CARICAMENTO IN CORSO...";
+            loadingText.gameObject.SetActive(true);
+        }
+
         yield return null;
 
         videoPlayer.source = VideoSource.Url;
@@ -82,6 +95,9 @@ public class StreamingVideoPlayer : MonoBehaviour
     {
         rawImage.texture = vp.texture;
         vp.Play();
+
+        if (loadingText != null)
+            loadingText.gameObject.SetActive(false);
 
         PlayTTS();
 
@@ -135,6 +151,9 @@ public class StreamingVideoPlayer : MonoBehaviour
         rawImage.texture = null;
         subtitleText.text = "";
 
+        if (loadingText != null)
+            loadingText.gameObject.SetActive(false);
+
         if (progressCoroutine != null) StopCoroutine(progressCoroutine);
         if (subtitleCoroutine != null) StopCoroutine(subtitleCoroutine);
 
@@ -150,8 +169,8 @@ public class StreamingVideoPlayer : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape)) StopAndHideVideo();
         if (Input.GetKeyDown(KeyCode.S)) ToggleSubtitles();
         if (Input.GetKeyDown(KeyCode.L)) SwitchLanguage();
-        if (Input.GetKeyDown(KeyCode.RightArrow)) SkipTime(10);
-        if (Input.GetKeyDown(KeyCode.LeftArrow)) SkipTime(-10);
+        if (Input.GetKeyDown(KeyCode.RightArrow)) SkipTime(5);
+        if (Input.GetKeyDown(KeyCode.LeftArrow)) SkipTime(-5);
     }
 
     void SkipTime(float seconds)
@@ -159,7 +178,20 @@ public class StreamingVideoPlayer : MonoBehaviour
         if (!videoPlayer.isPrepared)
             return;
 
-        double newTime = Mathf.Clamp((float)videoPlayer.time + seconds, 0f, (float)videoPlayer.length);
+        double newTime = videoPlayer.time + seconds;
+
+        if (newTime >= videoPlayer.length)
+        {
+            videoPlayer.time = videoPlayer.length;
+            videoPlayer.Pause();
+            ttsAudioSource?.Pause();
+            UpdatePauseResumeButtonText();
+            return;
+        }
+
+        if (newTime < 0)
+            newTime = 0;
+
         videoPlayer.time = newTime;
 
         if (ttsAudioSource != null && ttsAudioSource.clip != null)
