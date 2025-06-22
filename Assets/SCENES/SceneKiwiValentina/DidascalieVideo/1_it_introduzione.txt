@@ -1,0 +1,15 @@
+0.0| Vediamo come si presenta un campo di kiwi.
+0.02| Le piante sono disposte in filari,
+0.04| distanti tra loro 3-5 metri
+0.05| per permettere buona esposizione alla luce
+0.07| e facile gestione.
+0.08| Essendo dei rampicanti,
+0.10| si sviluppano intorno a strutture di legno
+0.12| che sostengono il peso di rami e frutti.
+0.13| Il kiwi è una pianta dioica
+0.14| quindi richiede la presenza di
+0.15| una pianta maschile ogni 7-8 femminili
+0.18| per la produzione di frutti.
+0.19| È necessario un clima mite,
+0.20| un terreno argilloso e ben drenato
+0.22| e un'attenta gestione dell'irrigazione.

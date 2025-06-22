@@ -1,6 +1,0 @@
-0.0|Welcome
-5.0|This is an example
-10.0|All I know is
-15.0|I don't know nothing
-20.0|It's your problem now
-25.0|Good luck!
