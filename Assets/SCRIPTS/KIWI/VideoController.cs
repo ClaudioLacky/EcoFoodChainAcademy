@@ -175,7 +175,7 @@ public class VideoController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space)) TogglePlayPause();
         if (Input.GetKeyDown(KeyCode.Escape)) StopAndHideVideo();
-        if (Input.GetKeyDown(KeyCode.T)) ToggleSubtitles();
+        if (Input.GetKeyDown(KeyCode.C)) ToggleSubtitles();
         if (Input.GetKeyDown(KeyCode.L)) SwitchLanguage();
         if (Input.GetKeyDown(KeyCode.RightArrow)) SkipTime(5);
         if (Input.GetKeyDown(KeyCode.LeftArrow)) SkipTime(-5);
