@@ -112,12 +112,17 @@ public class VideoController : MonoBehaviour
 
     void PlayTTS()
     {
-        if (ttsAudioSource == null) return;
+        if (ttsAudioSource == null)
+            return;
 
         ttsAudioSource.Stop();
         ttsAudioSource.clip = isItalian ? ttsItalianoClip : ttsEnglishClip;
-        ttsAudioSource.time = 0;
-        ttsAudioSource.Play();
+
+        if (ttsAudioSource.clip != null)
+        {
+            ttsAudioSource.time = 0f;
+            ttsAudioSource.Play();
+        }
     }
 
     public void TogglePlayPause()
@@ -133,7 +138,7 @@ public class VideoController : MonoBehaviour
         else
         {
             videoPlayer.Play();
-            if (ttsAudioSource != null && !ttsAudioSource.isPlaying)
+            if (ttsAudioSource != null && ttsAudioSource.clip != null && !ttsAudioSource.isPlaying)
                 ttsAudioSource.Play();
         }
 
@@ -143,8 +148,13 @@ public class VideoController : MonoBehaviour
     public void StopAndHideVideo()
     {
         videoPlayer.Stop();
+
         if (ttsAudioSource != null)
+        {
             ttsAudioSource.Stop();
+            ttsAudioSource.time = 0f;
+            ttsAudioSource.clip = null;
+        }
 
         if (is360Video)
         {
@@ -160,11 +170,23 @@ public class VideoController : MonoBehaviour
         if (subtitleText != null)
             subtitleText.text = "";
 
-        if (progressCoroutine != null) StopCoroutine(progressCoroutine);
-        if (subtitleCoroutine != null) StopCoroutine(subtitleCoroutine);
+        if (progressCoroutine != null)
+        {
+            StopCoroutine(progressCoroutine);
+            progressCoroutine = null;
+        }
+
+        if (subtitleCoroutine != null)
+        {
+            StopCoroutine(subtitleCoroutine);
+            subtitleCoroutine = null;
+        }
 
         UpdatePauseResumeButtonText();
+
+        Debug.Log("StopAndHideVideo chiamato e audio fermato");
     }
+
 
     void Update()
     {
@@ -191,8 +213,9 @@ public class VideoController : MonoBehaviour
         if (newTime >= videoPlayer.length)
         {
             videoPlayer.time = videoPlayer.length;
+            if (ttsAudioSource != null && ttsAudioSource.isPlaying)
+                ttsAudioSource.Pause();
             videoPlayer.Pause();
-            ttsAudioSource?.Pause();
             UpdatePauseResumeButtonText();
             return;
         }
@@ -204,7 +227,7 @@ public class VideoController : MonoBehaviour
 
         if (ttsAudioSource != null && ttsAudioSource.clip != null)
         {
-            ttsAudioSource.time = (float)newTime;
+            ttsAudioSource.time = Mathf.Clamp((float)newTime, 0f, ttsAudioSource.clip.length);
 
             if (videoPlayer.isPlaying)
             {
@@ -233,13 +256,18 @@ public class VideoController : MonoBehaviour
 
         if (ttsAudioSource != null)
         {
-            float currentTime = videoPlayer.time > ttsAudioSource.clip.length ? 0f : (float)videoPlayer.time;
+            float currentTime = Mathf.Clamp((float)videoPlayer.time, 0f, ttsAudioSource.clip != null ? ttsAudioSource.clip.length : 0f);
             ttsAudioSource.clip = isItalian ? ttsItalianoClip : ttsEnglishClip;
-            ttsAudioSource.time = currentTime;
-            if (videoPlayer.isPlaying)
-                ttsAudioSource.Play();
-            else
-                ttsAudioSource.Pause();
+
+            if (ttsAudioSource.clip != null)
+            {
+                ttsAudioSource.time = currentTime;
+
+                if (videoPlayer.isPlaying)
+                    ttsAudioSource.Play();
+                else
+                    ttsAudioSource.Pause();
+            }
         }
     }
 
@@ -248,7 +276,7 @@ public class VideoController : MonoBehaviour
         while (true)
         {
             bool isActive = is360Video ? videoSphere.activeSelf : (videoPanel2D != null && videoPanel2D.activeSelf);
-            if (!isActive) break;
+            if (!isActive) yield break;
 
             if (subtitlesEnabled && currentSubtitlesList.Count > 0)
             {
@@ -299,7 +327,7 @@ public class VideoController : MonoBehaviour
         while (true)
         {
             bool isActive = is360Video ? videoSphere.activeSelf : (videoPanel2D != null && videoPanel2D.activeSelf);
-            if (!isActive) break;
+            if (!isActive) yield break;
 
             if (videoPlayer.isPrepared && videoPlayer.length > 0 && progressBar != null)
             {
@@ -307,6 +335,7 @@ public class VideoController : MonoBehaviour
             }
             yield return null;
         }
+
         if (progressBar != null)
             progressBar.value = 0f;
     }

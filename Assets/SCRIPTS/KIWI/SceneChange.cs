@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class SceneLoader : MonoBehaviour
 {
     [Header("Scene To Load")]
-    public string sceneName; // Nome della scena da caricare (assegnabile da Inspector)
+    public string sceneName; // scena da caricare
 
     public void LoadScene()
     {
