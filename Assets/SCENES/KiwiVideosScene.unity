@@ -1566,12 +1566,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/prova360.mp4
+  videoController: {fileID: 618258168}
+  rotationSpeed: 100
+  minXRotation: -60
+  maxXRotation: 60
+--- !u!114 &618258168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618258162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bfce18b80ee3d84eab9a97344e64c01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  is360Video: 1
+  videoPanel2D: {fileID: 14926906}
   videoSphere: {fileID: 1163219660}
-  videoPlayer: {fileID: 778995282}
   camera360: {fileID: 1431940819}
-  cameraRig: {fileID: 1431940817}
   uiCanvas: {fileID: 112220010}
-  rotationSpeed: 50
+  videoPlayer: {fileID: 778995282}
+  progressBar: {fileID: 215999737}
+  pauseResumeButton: {fileID: 1609175890}
+  closeButton: {fileID: 919696691}
+  toggleSubsButton: {fileID: 1832909420}
+  switchLanguageButton: {fileID: 359871167}
+  forwardButton: {fileID: 1988052846}
+  rewindButton: {fileID: 1598682946}
+  subtitleText: {fileID: 1280235697}
+  subtitlesItaliano: {fileID: 4900000, guid: 94466682195c3e84288bb6d7cd683e57, type: 3}
+  subtitlesEnglish: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
+  ttsAudioSource: {fileID: 913241466}
+  ttsItalianoClip: {fileID: 8300000, guid: 50e8f154600ee53428e29ed4f7f63add, type: 3}
+  ttsEnglishClip: {fileID: 8300000, guid: f5a038baf2797cb4caec8e19a6d02166, type: 3}
 --- !u!1 &625273387
 GameObject:
   m_ObjectHideFlags: 0
@@ -1758,7 +1787,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!328 &778995282
 VideoPlayer:
@@ -1774,9 +1803,9 @@ VideoPlayer:
   m_TargetCamera: {fileID: 0}
   m_TargetTexture: {fileID: 0}
   m_TimeReference: 0
-  m_TargetMaterialRenderer: {fileID: 0}
+  m_TargetMaterialRenderer: {fileID: 1163219663}
   m_TargetMaterialProperty: <noninit>
-  m_RenderMode: 2
+  m_RenderMode: 3
   m_AspectRatio: 2
   m_DataSource: 1
   m_TimeUpdateMode: 2
@@ -2544,7 +2573,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151172971}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70f39a85eda9bb840a3c04c7e06439b7, type: 3}
   m_Name: 
@@ -2566,6 +2595,54 @@ MonoBehaviour:
   ttsAudioSource: {fileID: 913241466}
   ttsItalianoClip: {fileID: 8300000, guid: 50e8f154600ee53428e29ed4f7f63add, type: 3}
   ttsEnglishClip: {fileID: 8300000, guid: f5a038baf2797cb4caec8e19a6d02166, type: 3}
+  loadingText: {fileID: 1466219865}
+--- !u!114 &1151172985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151172971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bfce18b80ee3d84eab9a97344e64c01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  is360Video: 0
+  videoPanel2D: {fileID: 14926906}
+  videoSphere: {fileID: 1163219660}
+  camera360: {fileID: 1431940819}
+  uiCanvas: {fileID: 112220010}
+  videoPlayer: {fileID: 1510633568}
+  progressBar: {fileID: 215999737}
+  pauseResumeButton: {fileID: 1609175890}
+  closeButton: {fileID: 919696691}
+  toggleSubsButton: {fileID: 1832909420}
+  switchLanguageButton: {fileID: 359871167}
+  forwardButton: {fileID: 1988052846}
+  rewindButton: {fileID: 1598682946}
+  subtitleText: {fileID: 1280235697}
+  subtitlesItaliano: {fileID: 4900000, guid: 94466682195c3e84288bb6d7cd683e57, type: 3}
+  subtitlesEnglish: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
+  ttsAudioSource: {fileID: 913241466}
+  ttsItalianoClip: {fileID: 8300000, guid: 50e8f154600ee53428e29ed4f7f63add, type: 3}
+  ttsEnglishClip: {fileID: 8300000, guid: f5a038baf2797cb4caec8e19a6d02166, type: 3}
+--- !u!114 &1151172986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151172971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2be225c4fb10c714f98242cdfd350a87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/WhatsApp%20Video%202025-06-22%20at%2002.29.33.mp4
+  videoPanel: {fileID: 14926906}
+  rawImage: {fileID: 1722067131}
+  videoPlayer: {fileID: 1510633568}
   loadingText: {fileID: 1466219865}
 --- !u!1 &1163219660
 GameObject:
@@ -2595,10 +2672,9 @@ RectTransform:
   m_GameObject: {fileID: 1163219660}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: -100, y: 100, z: 100}
+  m_LocalScale: {x: -10, y: 10, z: 10}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1431940817}
+  m_Children: []
   m_Father: {fileID: 1495046459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -2650,7 +2726,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: cac2baffbe0cc6f4eb8618d57408bd2a, type: 2}
+  - {fileID: 2100000, guid: d3f03c2bb480a054db8e4f5f229ff0dd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3141,12 +3217,12 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1431940816}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1163219661}
+  m_Father: {fileID: 1875644316}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3160,7 +3236,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1431940816}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1431940819
 Camera:
   m_ObjectHideFlags: 0
@@ -3523,6 +3599,7 @@ RectTransform:
   m_Children:
   - {fileID: 112220011}
   - {fileID: 1163219661}
+  - {fileID: 1875644316}
   - {fileID: 778995281}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3811,11 +3888,14 @@ MonoBehaviour:
 
     - Clicca su >> per andare avanti di 10 s
 
-    - Clicca su CC o "S"
+    - Clicca su CC o "T"
     per attivare/disattivare i sottotitoli
 
     - Clicca su ITA/ENG o "L" per cambiare
     lingua (italiano/inglese)
+
+    - Clicca su "A", "W", "D", "S" per muoverti nei
+    video 360
 
 
 
@@ -3858,7 +3938,7 @@ MonoBehaviour:
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
-  m_lineSpacing: 80
+  m_lineSpacing: 70
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -4183,11 +4263,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1151172981}
+      objectReference: {fileID: 1151172986}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
@@ -4196,7 +4284,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: StreamingVideoPlayer, Assembly-CSharp
+      value: VideoLoader, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: VideoLoader, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -4216,6 +4308,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1151172981}
+    - targetCorrespondingSourceObject: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1151172986}
+    - targetCorrespondingSourceObject: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1151172985}
   m_SourcePrefab: {fileID: 100100000, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
 --- !u!1001 &1684165395
 PrefabInstance:
@@ -5108,6 +5206,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1875644315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1875644316}
+  m_Layer: 7
+  m_Name: CameraCont
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1875644316
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875644315}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: -10, y: 10, z: 10}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1431940817}
+  m_Father: {fileID: 1495046459}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1981481020
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5231,22 +5365,22 @@ PrefabInstance:
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 618258167}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: PlayVideoFromButton
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: StreamingVideoPlayer, Assembly-CSharp
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_Name
@@ -5263,6 +5397,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       insertIndex: -1
       addedObject: {fileID: 618258167}
+    - targetCorrespondingSourceObject: {fileID: 7714905151719464975, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 618258168}
   m_SourcePrefab: {fileID: 100100000, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
 --- !u!114 &1988052846 stripped
 MonoBehaviour:
