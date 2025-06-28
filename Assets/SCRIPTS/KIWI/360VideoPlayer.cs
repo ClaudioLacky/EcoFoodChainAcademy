@@ -1,11 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using TMPro;
 
 public class Video360Player : MonoBehaviour
 {
     public string videoURL;
     public VideoController videoController;
+
+    [Header("UI Loading")]
+    public TMP_Text loadingText;
 
     [Header("Rotazione Camera")]
     public float rotationSpeed = 100f;
@@ -21,6 +25,14 @@ public class Video360Player : MonoBehaviour
 
         if (GetComponent<Button>() != null)
             GetComponent<Button>().onClick.AddListener(PlayVideo);
+
+        if (loadingText != null)
+            loadingText.gameObject.SetActive(false);
+
+        if (videoController != null && videoController.videoPlayer != null)
+        {
+            videoController.videoPlayer.prepareCompleted += OnVideoPrepared;
+        }
     }
 
     void Update()
@@ -40,10 +52,20 @@ public class Video360Player : MonoBehaviour
             return;
 
         videoController.is360Video = true;
+
+        if (loadingText != null)
+            loadingText.gameObject.SetActive(true);
+
         videoController.PlayVideo(videoURL);
 
         currentXRotation = videoController.camera360.transform.localEulerAngles.x;
         if (currentXRotation > 180f) currentXRotation -= 360f;
+    }
+
+    void OnVideoPrepared(VideoPlayer vp)
+    {
+        if (loadingText != null)
+            loadingText.gameObject.SetActive(false);
     }
 
     void HandleInput()
