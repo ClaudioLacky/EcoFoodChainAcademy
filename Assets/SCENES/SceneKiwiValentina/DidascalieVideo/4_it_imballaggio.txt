@@ -1,0 +1,7 @@
+0.0| I frutti arrivano al centro di raccolta
+0.02| e vengono registrati con tracciabilità dell'origine.
+0.04| Qui vengono accuratamente selezionati
+0.06| in base a criteri di qualità, calibro e varietà.
+0.09| Infine i kiwi vengono lavati e confezionati
+0.11| in vassoi, cassette, sacchetti, flow-pack
+0.13| a seconda della destinazione.

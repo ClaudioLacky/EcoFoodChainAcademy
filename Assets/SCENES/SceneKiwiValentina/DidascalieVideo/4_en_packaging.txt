@@ -1,0 +1,7 @@
+0.0| The fruits arrive at the collection centre.
+0.02| Here they're recorded with traceability of origin
+0.04| and they are carefully selected according to
+0.06| quality, size and variety criteria.
+0.09| Finally they are washed and packaged in
+0.11| trays, cassettes, bags, flow-pack,
+0.13| depending on the destination.
