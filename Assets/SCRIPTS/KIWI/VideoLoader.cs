@@ -10,12 +10,18 @@ public class VideoLoader : MonoBehaviour
     public GameObject videoPanel;
     public RawImage rawImage;
     public VideoPlayer videoPlayer;
+    public VideoController videoController;
+
+    [Header("Subtitles")]
+    public TextAsset subtitlesItaliano;
+    public TextAsset subtitlesEnglish;
+
+    [Header("Audio TTS")]
+    public AudioClip ttsItalianoClip;
+    public AudioClip ttsEnglishClip;
 
     [Header("Loading Text")]
     public TMPro.TMP_Text loadingText;
-
-    public delegate void VideoPreparedHandler(VideoPlayer vp);
-    public event VideoPreparedHandler OnVideoPreparedEvent;
 
     void Start()
     {
@@ -45,6 +51,13 @@ public class VideoLoader : MonoBehaviour
         videoPlayer.source = VideoSource.Url;
         videoPlayer.url = videoURL;
         videoPlayer.Prepare();
+
+        // Passa tutti i parametri al VideoController
+        if (videoController != null)
+        {
+            videoController.is360Video = false;
+            videoController.PlayVideo(videoURL, subtitlesItaliano, subtitlesEnglish, ttsItalianoClip, ttsEnglishClip);
+        }
     }
 
     private void OnPrepared(VideoPlayer vp)
@@ -54,12 +67,12 @@ public class VideoLoader : MonoBehaviour
 
         if (rawImage != null)
             rawImage.texture = vp.texture;
-
-        OnVideoPreparedEvent?.Invoke(vp);
     }
 
     void OnVideoError(VideoPlayer vp, string message)
     {
         Debug.LogError("Errore video: " + message);
+        if (loadingText != null)
+            loadingText.text = "ERRORE DI CARICAMENTO";
     }
 }

@@ -8,6 +8,14 @@ public class Video360Player : MonoBehaviour
     public string videoURL;
     public VideoController videoController;
 
+    [Header("Subtitles")]
+    public TextAsset subtitlesItaliano;
+    public TextAsset subtitlesEnglish;
+
+    [Header("Audio TTS")]
+    public AudioClip ttsItalianoClip;
+    public AudioClip ttsEnglishClip;
+
     [Header("UI Loading")]
     public TMP_Text loadingText;
 
@@ -24,7 +32,7 @@ public class Video360Player : MonoBehaviour
             Debug.LogError("VideoController non assegnato!");
 
         if (GetComponent<Button>() != null)
-            GetComponent<Button>().onClick.AddListener(PlayVideo);
+            GetComponent<Button>().onClick.AddListener(Play360Video);
 
         if (loadingText != null)
             loadingText.gameObject.SetActive(false);
@@ -46,7 +54,7 @@ public class Video360Player : MonoBehaviour
             videoController.StopAndHideVideo();
     }
 
-    void PlayVideo()
+    public void Play360Video()
     {
         if (videoController == null || string.IsNullOrEmpty(videoURL))
             return;
@@ -56,7 +64,7 @@ public class Video360Player : MonoBehaviour
         if (loadingText != null)
             loadingText.gameObject.SetActive(true);
 
-        videoController.PlayVideo(videoURL);
+        videoController.PlayVideo(videoURL, subtitlesItaliano, subtitlesEnglish, ttsItalianoClip, ttsEnglishClip);
 
         currentXRotation = videoController.camera360.transform.localEulerAngles.x;
         if (currentXRotation > 180f) currentXRotation -= 360f;

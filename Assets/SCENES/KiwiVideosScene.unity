@@ -1337,7 +1337,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -1346,7 +1346,7 @@ PrefabInstance:
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 11500000, guid: 70f39a85eda9bb840a3c04c7e06439b7, type: 3}
+      objectReference: {fileID: 11500000, guid: 2be225c4fb10c714f98242cdfd350a87, type: 3}
     - target: {fileID: 7367251466440944427, guid: 38aea16d8bccd9f46a5d3dd5c9fb3048, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -1928,19 +1928,15 @@ MonoBehaviour:
   camera360: {fileID: 1431940819}
   uiCanvas: {fileID: 112220010}
   videoPlayer: {fileID: 778995282}
+  ttsAudioSource: {fileID: 913241466}
   progressBar: {fileID: 215999737}
   pauseResumeButton: {fileID: 1609175890}
   closeButton: {fileID: 919696691}
   toggleSubsButton: {fileID: 1832909420}
   switchLanguageButton: {fileID: 359871167}
-  forwardButton: {fileID: 1988052846}
-  rewindButton: {fileID: 1598682946}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
   subtitleText: {fileID: 1280235697}
-  subtitlesItaliano: {fileID: 4900000, guid: 008821ef64fec5346a185e128a50fc75, type: 3}
-  subtitlesEnglish: {fileID: 4900000, guid: 17b64128ad641bf42b4acf52c5b64a0c, type: 3}
-  ttsAudioSource: {fileID: 913241466}
-  ttsItalianoClip: {fileID: 8300000, guid: 37dd28680c6f3704b9816df99136035c, type: 3}
-  ttsEnglishClip: {fileID: 8300000, guid: c4baa9f90f110124d84411f9915b7012, type: 3}
 --- !u!114 &813610584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2491,19 +2487,15 @@ MonoBehaviour:
   camera360: {fileID: 1431940819}
   uiCanvas: {fileID: 112220010}
   videoPlayer: {fileID: 1510633568}
+  ttsAudioSource: {fileID: 913241466}
   progressBar: {fileID: 215999737}
   pauseResumeButton: {fileID: 1609175890}
   closeButton: {fileID: 919696691}
   toggleSubsButton: {fileID: 1832909420}
   switchLanguageButton: {fileID: 359871167}
-  forwardButton: {fileID: 1988052846}
-  rewindButton: {fileID: 1598682946}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
   subtitleText: {fileID: 1280235697}
-  subtitlesItaliano: {fileID: 4900000, guid: e7bc9dab3b08dc64796f8304eeba8f40, type: 3}
-  subtitlesEnglish: {fileID: 4900000, guid: 2cfae86ab9ec8624a8e1f4677910f2bd, type: 3}
-  ttsAudioSource: {fileID: 913241466}
-  ttsItalianoClip: {fileID: 8300000, guid: 5fe011777ec8ad54bbc329e76c6594c0, type: 3}
-  ttsEnglishClip: {fileID: 8300000, guid: e1a565149c4a26f43930abc637611e5f, type: 3}
 --- !u!114 &945389739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2678,19 +2670,15 @@ MonoBehaviour:
   camera360: {fileID: 1431940819}
   uiCanvas: {fileID: 112220010}
   videoPlayer: {fileID: 1510633568}
+  ttsAudioSource: {fileID: 913241466}
   progressBar: {fileID: 215999737}
   pauseResumeButton: {fileID: 1609175890}
   closeButton: {fileID: 919696691}
   toggleSubsButton: {fileID: 1832909420}
   switchLanguageButton: {fileID: 359871167}
-  forwardButton: {fileID: 1988052846}
-  rewindButton: {fileID: 1598682946}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
   subtitleText: {fileID: 1280235697}
-  subtitlesItaliano: {fileID: 4900000, guid: 94466682195c3e84288bb6d7cd683e57, type: 3}
-  subtitlesEnglish: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
-  ttsAudioSource: {fileID: 913241466}
-  ttsItalianoClip: {fileID: 8300000, guid: 50e8f154600ee53428e29ed4f7f63add, type: 3}
-  ttsEnglishClip: {fileID: 8300000, guid: f5a038baf2797cb4caec8e19a6d02166, type: 3}
 --- !u!114 &950556015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2977,19 +2965,15 @@ MonoBehaviour:
   camera360: {fileID: 1431940819}
   uiCanvas: {fileID: 112220010}
   videoPlayer: {fileID: 778995282}
+  ttsAudioSource: {fileID: 913241466}
   progressBar: {fileID: 215999737}
   pauseResumeButton: {fileID: 1609175890}
   closeButton: {fileID: 919696691}
   toggleSubsButton: {fileID: 1832909420}
   switchLanguageButton: {fileID: 359871167}
-  forwardButton: {fileID: 1988052846}
-  rewindButton: {fileID: 1598682946}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
   subtitleText: {fileID: 1280235697}
-  subtitlesItaliano: {fileID: 4900000, guid: 94466682195c3e84288bb6d7cd683e57, type: 3}
-  subtitlesEnglish: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
-  ttsAudioSource: {fileID: 913241466}
-  ttsItalianoClip: {fileID: 8300000, guid: 50e8f154600ee53428e29ed4f7f63add, type: 3}
-  ttsEnglishClip: {fileID: 8300000, guid: f5a038baf2797cb4caec8e19a6d02166, type: 3}
 --- !u!114 &1067772105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3499,19 +3483,15 @@ MonoBehaviour:
   camera360: {fileID: 1431940819}
   uiCanvas: {fileID: 112220010}
   videoPlayer: {fileID: 1510633568}
+  ttsAudioSource: {fileID: 913241466}
   progressBar: {fileID: 215999737}
   pauseResumeButton: {fileID: 1609175890}
   closeButton: {fileID: 919696691}
   toggleSubsButton: {fileID: 1832909420}
   switchLanguageButton: {fileID: 359871167}
-  forwardButton: {fileID: 1988052846}
-  rewindButton: {fileID: 1598682946}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
   subtitleText: {fileID: 1280235697}
-  subtitlesItaliano: {fileID: 4900000, guid: 12ccf48ad57047d42aa3e60ad3e5a7a1, type: 3}
-  subtitlesEnglish: {fileID: 4900000, guid: 3a1812a8380233546bc0fb6502491215, type: 3}
-  ttsAudioSource: {fileID: 913241466}
-  ttsItalianoClip: {fileID: 8300000, guid: c8e46125c17b83449bc4ad3a107d62f4, type: 3}
-  ttsEnglishClip: {fileID: 8300000, guid: e0b8bbc37899e4045b3388c0afdcc2d4, type: 3}
 --- !u!114 &1255694059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4242,19 +4222,15 @@ MonoBehaviour:
   camera360: {fileID: 1431940819}
   uiCanvas: {fileID: 112220010}
   videoPlayer: {fileID: 778995282}
+  ttsAudioSource: {fileID: 913241466}
   progressBar: {fileID: 215999737}
   pauseResumeButton: {fileID: 1609175890}
   closeButton: {fileID: 919696691}
   toggleSubsButton: {fileID: 1832909420}
   switchLanguageButton: {fileID: 359871167}
-  forwardButton: {fileID: 1988052846}
-  rewindButton: {fileID: 1598682946}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
   subtitleText: {fileID: 1280235697}
-  subtitlesItaliano: {fileID: 4900000, guid: 12ccf48ad57047d42aa3e60ad3e5a7a1, type: 3}
-  subtitlesEnglish: {fileID: 4900000, guid: 3a1812a8380233546bc0fb6502491215, type: 3}
-  ttsAudioSource: {fileID: 913241466}
-  ttsItalianoClip: {fileID: 8300000, guid: c8e46125c17b83449bc4ad3a107d62f4, type: 3}
-  ttsEnglishClip: {fileID: 8300000, guid: e0b8bbc37899e4045b3388c0afdcc2d4, type: 3}
 --- !u!114 &1405791896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6160,19 +6136,15 @@ MonoBehaviour:
   camera360: {fileID: 1431940819}
   uiCanvas: {fileID: 112220010}
   videoPlayer: {fileID: 1510633568}
+  ttsAudioSource: {fileID: 913241466}
   progressBar: {fileID: 215999737}
   pauseResumeButton: {fileID: 1609175890}
   closeButton: {fileID: 919696691}
   toggleSubsButton: {fileID: 1832909420}
   switchLanguageButton: {fileID: 359871167}
-  forwardButton: {fileID: 1988052846}
-  rewindButton: {fileID: 1598682946}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
   subtitleText: {fileID: 1280235697}
-  subtitlesItaliano: {fileID: 4900000, guid: 008821ef64fec5346a185e128a50fc75, type: 3}
-  subtitlesEnglish: {fileID: 4900000, guid: 17b64128ad641bf42b4acf52c5b64a0c, type: 3}
-  ttsAudioSource: {fileID: 913241466}
-  ttsItalianoClip: {fileID: 8300000, guid: 37dd28680c6f3704b9816df99136035c, type: 3}
-  ttsEnglishClip: {fileID: 8300000, guid: c4baa9f90f110124d84411f9915b7012, type: 3}
 --- !u!114 &1941388609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6347,19 +6319,15 @@ MonoBehaviour:
   camera360: {fileID: 1431940819}
   uiCanvas: {fileID: 112220010}
   videoPlayer: {fileID: 778995282}
+  ttsAudioSource: {fileID: 913241466}
   progressBar: {fileID: 215999737}
   pauseResumeButton: {fileID: 1609175890}
   closeButton: {fileID: 919696691}
   toggleSubsButton: {fileID: 1832909420}
   switchLanguageButton: {fileID: 359871167}
-  forwardButton: {fileID: 1988052846}
-  rewindButton: {fileID: 1598682946}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
   subtitleText: {fileID: 1280235697}
-  subtitlesItaliano: {fileID: 4900000, guid: e7bc9dab3b08dc64796f8304eeba8f40, type: 3}
-  subtitlesEnglish: {fileID: 4900000, guid: 2cfae86ab9ec8624a8e1f4677910f2bd, type: 3}
-  ttsAudioSource: {fileID: 913241466}
-  ttsItalianoClip: {fileID: 8300000, guid: 5fe011777ec8ad54bbc329e76c6594c0, type: 3}
-  ttsEnglishClip: {fileID: 8300000, guid: e1a565149c4a26f43930abc637611e5f, type: 3}
 --- !u!114 &1981937927
 MonoBehaviour:
   m_ObjectHideFlags: 0
