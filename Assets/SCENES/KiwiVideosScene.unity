@@ -414,8 +414,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280370021
-  m_fontColor: {r: 0.39607844, g: 0.2627451, b: 0.12941177, a: 1}
+    rgba: 4279655295
+  m_fontColor: {r: 0.49803922, g: 0.35686275, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1594,7 +1594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.5686275}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.56078434}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2109,8 +2109,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280370021
-  m_fontColor: {r: 0.39607844, g: 0.2627451, b: 0.12941177, a: 1}
+    rgba: 4279655295
+  m_fontColor: {r: 0.49803922, g: 0.35686275, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3974,8 +3974,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280370021
-  m_fontColor: {r: 0.39607844, g: 0.2627451, b: 0.12941177, a: 1}
+    rgba: 4279655295
+  m_fontColor: {r: 0.49803925, g: 0.35686275, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4892,8 +4892,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280370021
-  m_fontColor: {r: 0.39607844, g: 0.2627451, b: 0.12941177, a: 1}
+    rgba: 4279655295
+  m_fontColor: {r: 0.49803922, g: 0.35686275, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5029,19 +5029,19 @@ MonoBehaviour:
     - Clicca su > o
     "Spacebar" per riprendere il video
 
-    - Clicca su << per tornare indietro di
-    5 s
+    - Clicca su << o "LEFTARROW" per tornare
+    indietro di 5 s
 
-    - Clicca su >> per andare avanti di 5 s
+    - Clicca su >> o "RIGHTARROW" per andare avanti di 5 s
 
-    - Clicca su CC o "C" per
-    attivare/disattivare i sottotitoli
+    -
+    Clicca su CC o "C" per attivare/disattivare i sottotitoli
 
-    - Clicca su ITA/ENG o "L" per cambiare
-    lingua (italiano/inglese)
+    - Clicca su ITA/ENG
+    o "L" per cambiare lingua (italiano/inglese)
 
-    - Clicca su "A", "W", "D", "S" per muoverti nei
-    video 360
+    - Clicca su "A", "W", "D",
+    "S" per muoverti nei video 360
 
 
 
@@ -5648,8 +5648,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280370021
-  m_fontColor: {r: 0.39607844, g: 0.2627451, b: 0.12941177, a: 1}
+    rgba: 4279655295
+  m_fontColor: {r: 0.49803922, g: 0.35686275, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

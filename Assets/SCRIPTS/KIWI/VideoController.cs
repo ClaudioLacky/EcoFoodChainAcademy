@@ -106,7 +106,7 @@ public class VideoController : MonoBehaviour
     }
 
     public void PlayVideo(string videoURL, TextAsset subtitlesIt = null, TextAsset subtitlesEn = null,
-                         AudioClip ttsIt = null, AudioClip ttsEn = null)
+                     AudioClip ttsIt = null, AudioClip ttsEn = null)
     {
         if (videoPlayer == null || string.IsNullOrEmpty(videoURL))
         {
@@ -128,6 +128,16 @@ public class VideoController : MonoBehaviour
         videoPlayer.url = videoURL;
         _isPaused = false;
         _audioPauseTime = 0f;
+
+        // Collega qui il bottone pausa/ripresa in modo sicuro
+        if (pauseResumeButton != null)
+        {
+            pauseResumeButton.onClick.RemoveAllListeners();
+            pauseResumeButton.onClick.AddListener(() => {
+                TogglePlayPause();
+                ResetButtonStates();
+            });
+        }
 
         if (is360Video)
         {
@@ -171,7 +181,7 @@ public class VideoController : MonoBehaviour
                 ttsAudioSource.time = Mathf.Clamp((float)videoPlayer.time, 0f, clip.length);
                 if (!_isPaused)
                 {
-                    ttsAudioSource.Stop(); // Assicurati che non ci siano sovrapposizioni
+                    ttsAudioSource.Stop(); // evita sovrapposizioni
                     ttsAudioSource.Play();
                 }
             }
@@ -184,12 +194,11 @@ public class VideoController : MonoBehaviour
 
         if (_isPaused)
         {
-            // Riprendi la riproduzione
-            videoPlayer.Play();
+            videoPlayer.Play(); // Ripresa video
 
             if (ttsAudioSource != null && ttsAudioSource.clip != null)
             {
-                // Riavvia l'audio dal punto corrente (evitando il bug del reset)
+                // Riavvio audio
                 ttsAudioSource.Stop(); // Ferma completamente
                 ttsAudioSource.time = (float)videoPlayer.time; // Imposta il tempo corrente
                 ttsAudioSource.Play(); // Riavvia
@@ -198,13 +207,12 @@ public class VideoController : MonoBehaviour
         }
         else
         {
-            // Metti in pausa
-            videoPlayer.Pause();
+            videoPlayer.Pause();  // Pausa video
 
             if (ttsAudioSource != null && ttsAudioSource.isPlaying)
             {
-                _audioPauseTime = ttsAudioSource.time; // Salva il tempo per sicurezza
-                ttsAudioSource.Stop(); // Ferma invece di pausa
+                _audioPauseTime = ttsAudioSource.time; // Salvataggio tempo
+                ttsAudioSource.Stop(); // Ferma invece di mettere in pausa
             }
             _isPaused = true;
         }
