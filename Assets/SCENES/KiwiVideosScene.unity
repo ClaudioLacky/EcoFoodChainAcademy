@@ -1847,19 +1847,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1867,7 +1867,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -3081,7 +3081,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c9f7c0dc5ebe5a49a6cc0d103616614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/prova360.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/360_1_Clipchamp.mp4
   videoController: {fileID: 1067772104}
   subtitlesItaliano: {fileID: 4900000, guid: 94466682195c3e84288bb6d7cd683e57, type: 3}
   subtitlesEnglish: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
