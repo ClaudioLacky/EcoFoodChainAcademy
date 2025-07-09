@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/SCENES/SceneAziendaGiuseppe/ScenaAzienda.unity
     guid: b7108321f632a36409a080916b27aca7
+  - enabled: 1
+    path: Assets/SCENES/SceneAsparago/SceneRaccoltaClaudio/RaccoltaAsparago.unity
+    guid: f2aa8fbd9f4d70a42a9a478cf850769b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
