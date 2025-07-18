@@ -4,47 +4,78 @@ using UnityEngine.Video;
 
 public class VideoPlayerController : MonoBehaviour
 {
-    public VideoPlayer videoPlayer;
+    [Header("UI")]
     public GameObject panelLoading;
-    public GameObject panelVideoPlayer;
-    public string videoURL = "https://ECOFOODCHAIN.b-cdn.net/RaccoltaAsparago/RaccoltaAsparago2D.mp4"; // Cambialo col tuo link
+    public GameObject panelVideoPlayer; // per video 2D
     public AudioSource audioSource;
+
+    [Header("Video 2D")]
+    public VideoPlayer videoPlayer2D;
+    public string videoURL2D;
+
+    [Header("Video 360")]
+    public VideoPlayer videoPlayer360;
+    public string videoURL360;
+    public GameObject videoSphere360;
 
     void Start()
     {
         panelLoading.SetActive(false);
         panelVideoPlayer.SetActive(false);
+        videoSphere360.SetActive(false);
 
-        // Colleghiamo eventi
-        videoPlayer.errorReceived += OnVideoError;
-        videoPlayer.prepareCompleted += OnVideoPrepared;
+        videoPlayer2D.prepareCompleted += OnPrepared2D;
+        videoPlayer2D.errorReceived += OnError;
+
+        videoPlayer360.prepareCompleted += OnPrepared360;
+        videoPlayer360.errorReceived += OnError;
     }
 
     public void PlayVideo2D()
     {
-        panelLoading.SetActive(true);          // Mostra loading
-        panelVideoPlayer.SetActive(false);     // Nasconde il player video
+        panelLoading.SetActive(true);
+        panelVideoPlayer.SetActive(false);
+        videoSphere360.SetActive(false);
 
-        videoPlayer.source = VideoSource.Url;
-        videoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
-        videoPlayer.SetTargetAudioSource(0, audioSource);
-        videoPlayer.url = videoURL;
-
-        videoPlayer.Prepare(); // Carica il video (asincrono)
+        videoPlayer2D.source = VideoSource.Url;
+        videoPlayer2D.url = videoURL2D;
+        videoPlayer2D.audioOutputMode = VideoAudioOutputMode.AudioSource;
+        videoPlayer2D.SetTargetAudioSource(0, audioSource);
+        videoPlayer2D.Prepare();
     }
 
-    void OnVideoPrepared(VideoPlayer vp)
+    public void PlayVideo360()
     {
-        panelLoading.SetActive(false);         // Nasconde loading
-        panelVideoPlayer.SetActive(true);      // Mostra video
-        videoPlayer.Play();                    // Avvia riproduzione
-        audioSource.Play();                    // Avvia audio
+        panelLoading.SetActive(true);
+        panelVideoPlayer.SetActive(false);
+        videoSphere360.SetActive(false);
+
+        videoPlayer360.source = VideoSource.Url;
+        videoPlayer360.url = videoURL360;
+        videoPlayer360.audioOutputMode = VideoAudioOutputMode.AudioSource;
+        videoPlayer360.SetTargetAudioSource(0, audioSource);
+        videoPlayer360.Prepare();
     }
 
-    void OnVideoError(VideoPlayer vp, string message)
+    void OnPrepared2D(VideoPlayer vp)
     {
-        Debug.LogError("Errore video: " + message);
+        panelLoading.SetActive(false);
+        panelVideoPlayer.SetActive(true);
+        videoPlayer2D.Play();
+        audioSource.Play();
+    }
+
+    void OnPrepared360(VideoPlayer vp)
+    {
+        panelLoading.SetActive(false);
+        videoSphere360.SetActive(true);
+        videoPlayer360.Play();
+        audioSource.Play();
+    }
+
+    void OnError(VideoPlayer vp, string message)
+    {
+        Debug.LogError("Errore nel video: " + message);
         panelLoading.SetActive(false);
     }
 }
-
