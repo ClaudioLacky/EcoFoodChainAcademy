@@ -5,6 +5,7 @@ using UnityEngine.Video;
 public class VideoPlayerController : MonoBehaviour
 {
     [Header("UI")]
+    public GameObject mainCanvas;
     public GameObject panelLoading;
     public GameObject panelVideoPlayer; // per video 2D
     public AudioSource audioSource;
@@ -46,6 +47,7 @@ public class VideoPlayerController : MonoBehaviour
 
     public void PlayVideo360()
     {
+        mainCanvas.SetActive(false);
         panelLoading.SetActive(true);
         panelVideoPlayer.SetActive(false);
         videoSphere360.SetActive(false);
