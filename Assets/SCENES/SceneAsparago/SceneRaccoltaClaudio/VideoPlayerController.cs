@@ -9,6 +9,8 @@ public class VideoPlayerController : MonoBehaviour
     public GameObject panelLoading;
     public GameObject panelVideoPlayer; // per video 2D
     public AudioSource audioSource;
+    public GameObject canvasVideo360;
+
 
     [Header("Video 2D")]
     public VideoPlayer videoPlayer2D;
@@ -24,6 +26,7 @@ public class VideoPlayerController : MonoBehaviour
         panelLoading.SetActive(false);
         panelVideoPlayer.SetActive(false);
         videoSphere360.SetActive(false);
+        canvasVideo360.SetActive(false);
 
         videoPlayer2D.prepareCompleted += OnPrepared2D;
         videoPlayer2D.errorReceived += OnError;
@@ -52,6 +55,7 @@ public class VideoPlayerController : MonoBehaviour
         panelVideoPlayer.SetActive(false);
         videoSphere360.SetActive(false);
 
+
         videoPlayer360.source = VideoSource.Url;
         videoPlayer360.url = videoURL360;
         videoPlayer360.audioOutputMode = VideoAudioOutputMode.AudioSource;
@@ -71,6 +75,7 @@ public class VideoPlayerController : MonoBehaviour
     {
         panelLoading.SetActive(false);
         videoSphere360.SetActive(true);
+        canvasVideo360.SetActive(true);
         videoPlayer360.Play();
         audioSource.Play();
     }
@@ -80,4 +85,23 @@ public class VideoPlayerController : MonoBehaviour
         Debug.LogError("Errore nel video: " + message);
         panelLoading.SetActive(false);
     }
+    
+     public void CloseVideo2D()
+     {
+         videoPlayer2D.Stop();
+         audioSource.Stop();
+         panelVideoPlayer.SetActive(false);
+         mainCanvas.SetActive(true);
+
+     }
+
+     public void CloseVideo360()
+     {
+         videoPlayer360.Stop();
+         audioSource.Stop();
+         videoSphere360.SetActive(false);
+         mainCanvas.SetActive(true);
+         canvasVideo360.SetActive(false);
+
+     }
 }
