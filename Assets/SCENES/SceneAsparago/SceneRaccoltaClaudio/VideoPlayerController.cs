@@ -15,6 +15,7 @@ public class VideoPlayerController : MonoBehaviour
     [Header("Video 2D")]
     public VideoPlayer videoPlayer2D;
     public string videoURL2D;
+    public SubtitleAndAudioManager subtitleManager;
 
     [Header("Video 360")]
     public VideoPlayer videoPlayer360;
@@ -43,8 +44,7 @@ public class VideoPlayerController : MonoBehaviour
 
         videoPlayer2D.source = VideoSource.Url;
         videoPlayer2D.url = videoURL2D;
-        videoPlayer2D.audioOutputMode = VideoAudioOutputMode.AudioSource;
-        videoPlayer2D.SetTargetAudioSource(0, audioSource);
+        videoPlayer2D.audioOutputMode = VideoAudioOutputMode.None;
         videoPlayer2D.Prepare();
     }
 
@@ -68,7 +68,12 @@ public class VideoPlayerController : MonoBehaviour
         panelLoading.SetActive(false);
         panelVideoPlayer.SetActive(true);
         videoPlayer2D.Play();
-        audioSource.Play();
+
+        if (subtitleManager != null && subtitleManager.isItalian)
+                subtitleManager.audioITA.Play();
+            else
+                subtitleManager.audioENG.Play();
+       
     }
 
     void OnPrepared360(VideoPlayer vp)
@@ -92,6 +97,11 @@ public class VideoPlayerController : MonoBehaviour
          audioSource.Stop();
          panelVideoPlayer.SetActive(false);
          mainCanvas.SetActive(true);
+          if (subtitleManager != null)
+             {
+                 subtitleManager.audioITA.Stop();
+                 subtitleManager.audioENG.Stop();
+             }
 
      }
 
