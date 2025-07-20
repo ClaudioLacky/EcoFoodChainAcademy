@@ -22,9 +22,8 @@ public class SubtitleAndAudioManager : MonoBehaviour
     public TextAsset subsENG;
 
     private bool subtitlesVisible = true;
-
-
     public bool isItalian = true;
+
     private Dictionary<float, string> currentSubtitles;
     private List<float> timeKeys;
     private int currentSubIndex = 0;
@@ -36,10 +35,16 @@ public class SubtitleAndAudioManager : MonoBehaviour
 
         // Avvia con audio italiano
         audioENG.Stop();
+        audioITA.volume = 1f;
+        audioENG.volume = 0f;
     }
 
     void Update()
     {
+        if (subtitleText == null || timeKeys == null || currentSubIndex >= timeKeys.Count)
+                return;
+
+            subtitleText.text = currentSubtitles[timeKeys[currentSubIndex]];
         double currentTime = videoPlayer.time;
 
         if (currentSubIndex < timeKeys.Count - 1 && currentTime >= timeKeys[currentSubIndex + 1])
@@ -94,21 +99,23 @@ public class SubtitleAndAudioManager : MonoBehaviour
 
         // Ferma audio attuale
         if (isItalian)
-        {
-            audioITA.Stop();
-            audioENG.time = (float)currentTime;
-            audioENG.Play();
-        }
-        else
-        {
-            audioENG.Stop();
-            audioITA.time = (float)currentTime;
-            audioITA.Play();
-        }
+               {
+                   audioITA.volume = 0f;
+                   audioENG.volume = 1f;
+               }
+               else
+               {
+                   audioITA.volume = 1f;
+                   audioENG.volume = 0f;
+               }
 
         isItalian = !isItalian;
         LoadSubtitles(); // ricarica i sottotitoli
         AggiornaSottotitoloDopoSalto(currentTime);
+
+        if (!videoPlayer.isPlaying) videoPlayer.Play();
+        if (!audioITA.isPlaying) audioITA.Play();
+        if (!audioENG.isPlaying) audioENG.Play();
     }
 
     public void ToggleSubtitles()
@@ -124,15 +131,29 @@ public class SubtitleAndAudioManager : MonoBehaviour
 
         currentSubIndex = 0;
 
-        for (int i = 0; i < timeKeys.Count - 1; i++)
-        {
-            if (nuovoTempo >= timeKeys[i] && nuovoTempo < timeKeys[i + 1])
+        for (int i = 0; i < timeKeys.Count; i++)
             {
-                currentSubIndex = i;
-                break;
-            }
-        }
+                if (timeKeys[i] > nuovoTempo)
+                {
+                    currentSubIndex = Mathf.Max(0, i - 1);
+                    break;
+                }
 
+                // se siamo all'ultimo valore e ancora minore → usalo
+                if (i == timeKeys.Count - 1)
+                {
+                    currentSubIndex = i;
+                }
+            }
+         
         UpdateSubtitleText();
     }
+      public void AvviaAudioSync()
+        {
+            float t = (float)videoPlayer.time;
+            audioITA.time = t;
+            audioENG.time = t;
+            audioITA.Play();
+            audioENG.Play();
+        }
 }

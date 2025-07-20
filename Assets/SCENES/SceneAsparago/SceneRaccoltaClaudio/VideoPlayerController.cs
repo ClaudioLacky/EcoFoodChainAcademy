@@ -69,10 +69,10 @@ public class VideoPlayerController : MonoBehaviour
         panelVideoPlayer.SetActive(true);
         videoPlayer2D.Play();
 
-        if (subtitleManager != null && subtitleManager.isItalian)
-                subtitleManager.audioITA.Play();
-            else
-                subtitleManager.audioENG.Play();
+         if (subtitleManager != null)
+            {
+                subtitleManager.AvviaAudioSync(); // entrambi in play, solo ITA udibile
+            }
        
     }
 
