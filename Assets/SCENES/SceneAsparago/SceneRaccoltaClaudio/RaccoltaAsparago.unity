@@ -192,14 +192,14 @@ RectTransform:
   m_GameObject: {fileID: 21246249}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.82942, y: 0.83299, z: 1}
+  m_LocalScale: {x: 0.89542174, y: 0.9498585, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 560552199}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -29, y: -31}
   m_SizeDelta: {x: 960, y: 540}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &21246251
@@ -5729,7 +5729,7 @@ MonoBehaviour:
   audioSource: {fileID: 727416910}
   canvasVideo360: {fileID: 835341917}
   videoPlayer2D: {fileID: 217598988}
-  videoURL2D: https://ECOFOODCHAIN.b-cdn.net/RaccoltaAsparago/RaccoltaAsparago2D.mp4
+  videoURL2D: https://ECOFOODCHAIN.b-cdn.net/RaccoltaAsparago/Video2DRaccolta.mp4
   subtitleManager: {fileID: 1625327294}
   videoPlayer360: {fileID: 913363313}
   videoURL360: https://ECOFOODCHAIN.b-cdn.net/RaccoltaAsparago/Raccoltaasparago360ottimizzato2.mp4
@@ -6022,8 +6022,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 20
+  m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6093,8 +6093,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 1337eb79071d6d54381bc15f2a9810ca, type: 3}
-  m_Resource: {fileID: 8300000, guid: 1337eb79071d6d54381bc15f2a9810ca, type: 3}
+  m_audioClip: {fileID: 8300000, guid: a73a8817e3a3a734db0a5f27ba7d1890, type: 3}
+  m_Resource: {fileID: 8300000, guid: a73a8817e3a3a734db0a5f27ba7d1890, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -6709,8 +6709,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: c4baa9f90f110124d84411f9915b7012, type: 3}
-  m_Resource: {fileID: 8300000, guid: c4baa9f90f110124d84411f9915b7012, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 660ca8c3147161f46868023a3167175b, type: 3}
+  m_Resource: {fileID: 8300000, guid: 660ca8c3147161f46868023a3167175b, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -7583,8 +7583,8 @@ MonoBehaviour:
   videoPlayer: {fileID: 217598988}
   subtitleText: {fileID: 1133856252}
   changeLanguageButton: {fileID: 172490887}
-  subsITA: {fileID: 4900000, guid: 3b658e9ba51b809429c5038cd8b9ce16, type: 3}
-  subsENG: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
+  subsITA: {fileID: 4900000, guid: c58bfb16110e0da41810ad32bb87ec86, type: 3}
+  subsENG: {fileID: 4900000, guid: abef50b8814f0564291284e94c43c54c, type: 3}
   isItalian: 1
 --- !u!1 &1686420465
 GameObject:

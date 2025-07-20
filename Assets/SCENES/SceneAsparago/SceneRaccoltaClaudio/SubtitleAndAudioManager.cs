@@ -73,7 +73,19 @@ public class SubtitleAndAudioManager : MonoBehaviour
 
         timeKeys.Sort();
         currentSubIndex = 0;
+        UpdateSubtitleText();
     }
+      void UpdateSubtitleText()
+        {
+            if (subtitlesVisible && currentSubIndex < timeKeys.Count)
+            {
+                subtitleText.text = currentSubtitles[timeKeys[currentSubIndex]];
+            }
+            else
+            {
+                subtitleText.text = "";
+            }
+        }
 
     void ToggleLanguage()
     {
@@ -96,6 +108,7 @@ public class SubtitleAndAudioManager : MonoBehaviour
 
         isItalian = !isItalian;
         LoadSubtitles(); // ricarica i sottotitoli
+        AggiornaSottotitoloDopoSalto(currentTime);
     }
 
     public void ToggleSubtitles()
@@ -104,4 +117,22 @@ public class SubtitleAndAudioManager : MonoBehaviour
         subtitleText.gameObject.SetActive(subtitlesVisible);
     }
 
+    public void AggiornaSottotitoloDopoSalto(double nuovoTempo)
+    {
+        if (timeKeys == null || timeKeys.Count == 0)
+            return;
+
+        currentSubIndex = 0;
+
+        for (int i = 0; i < timeKeys.Count - 1; i++)
+        {
+            if (nuovoTempo >= timeKeys[i] && nuovoTempo < timeKeys[i + 1])
+            {
+                currentSubIndex = i;
+                break;
+            }
+        }
+
+        UpdateSubtitleText();
+    }
 }
