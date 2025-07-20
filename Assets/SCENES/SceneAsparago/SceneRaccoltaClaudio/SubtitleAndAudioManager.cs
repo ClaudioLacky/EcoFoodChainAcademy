@@ -21,6 +21,9 @@ public class SubtitleAndAudioManager : MonoBehaviour
     public TextAsset subsITA;
     public TextAsset subsENG;
 
+    private bool subtitlesVisible = true;
+
+
     public bool isItalian = true;
     private Dictionary<float, string> currentSubtitles;
     private List<float> timeKeys;
@@ -94,4 +97,11 @@ public class SubtitleAndAudioManager : MonoBehaviour
         isItalian = !isItalian;
         LoadSubtitles(); // ricarica i sottotitoli
     }
+
+    public void ToggleSubtitles()
+    {
+        subtitlesVisible = !subtitlesVisible;
+        subtitleText.gameObject.SetActive(subtitlesVisible);
+    }
+
 }
