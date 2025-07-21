@@ -110,34 +110,48 @@ public class SubtitleAndAudioManager : MonoBehaviour
 
     void ToggleLanguage()
     {
-        // Salva il tempo attuale
         double currentTime = videoPlayer.time;
 
-        // Ferma audio attuale
-        if (isItalian)
+            if (isItalian)
+            {
+         // Muto ITA, attivo ENG
+               audioITA.volume = 0f;
+               audioENG.volume = 1f;
+
+               if (!audioENG.isPlaying)
                {
-                   audioITA.volume = 0f;
-                   audioENG.volume = 1f;
+                   float maxTime = audioENG.clip.length - 0.05f;
+                   float timeToSet = (float)currentTime > maxTime ? maxTime : (float)currentTime;
 
-                    float maxTime = audioENG.clip.length - 0.1f;
-                    float timeToSet = (float)currentTime > maxTime ? maxTime : (float)currentTime;
-                    audioENG.time = timeToSet;
-                    audioENG.Play();
+                   audioENG.time = timeToSet;
+
+                   // Solo se il video è in riproduzione, parte anche l'audio
+                   if (videoPlayer.isPlaying)
+                       audioENG.Play();
                }
-               else
+           }
+           else
+           {
+               // Muto ENG, attivo ITA
+               audioENG.volume = 0f;
+               audioITA.volume = 1f;
+
+               if (!audioITA.isPlaying)
                {
-                   audioITA.volume = 1f;
-                   audioENG.volume = 0f;
+                   float maxTime = audioITA.clip.length - 0.05f;
+                   float timeToSet = (float)currentTime > maxTime ? maxTime : (float)currentTime;
 
-                     float maxTime = audioITA.clip.length - 0.1f;
-                     float timeToSet = (float)currentTime > maxTime ? maxTime : (float)currentTime;
-                     audioITA.time = timeToSet;
-                     audioITA.Play();
+                   audioITA.time = timeToSet;
+
+                   if (videoPlayer.isPlaying)
+                       audioITA.Play();
                }
+           }
 
-        isItalian = !isItalian;
-        LoadSubtitles(); // ricarica i sottotitoli
-        AggiornaSottotitoloDopoSalto(currentTime);
+           isItalian = !isItalian;
+
+           LoadSubtitles();
+           AggiornaSottotitoloDopoSalto(currentTime);
 
         if (!videoPlayer.isPlaying) videoPlayer.Play();
         if (!audioITA.isPlaying) audioITA.Play();
