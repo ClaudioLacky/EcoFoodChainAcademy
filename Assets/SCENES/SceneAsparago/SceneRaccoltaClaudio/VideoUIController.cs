@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.Video;
+using System;
 
 public class VideoUIController : MonoBehaviour
 {
@@ -66,30 +67,30 @@ public class VideoUIController : MonoBehaviour
 
     public void SkipForward5()
     {
-      if (videoPlayer.canSetTime)
-              {
-                  double nuovoTempo = Mathf.Min((float)(videoPlayer.time + 5.0f), (float)videoPlayer.length);
-                  videoPlayer.time = nuovoTempo;
+       if (!videoPlayer.canSetTime) return;
 
-                  if (audioSourceItaliano != null) audioSourceItaliano.time = (float)nuovoTempo;
-                  if (audioSourceInglese != null) audioSourceInglese.time = (float)nuovoTempo;
+          double nuovoTempo = Math.Min(videoPlayer.time + 5.0f, videoPlayer.length);
 
-                  if (subtitleManager != null) subtitleManager.AggiornaSottotitoloDopoSalto(nuovoTempo);
-              }
+          videoPlayer.time = nuovoTempo;
+          audioSourceItaliano.time = (float)nuovoTempo;
+          audioSourceInglese.time = (float)nuovoTempo;
+
+          if (subtitleManager != null)
+              subtitleManager.AggiornaSottotitoloDopoSalto(nuovoTempo);
     }
 
     public void SkipBackward5()
     {
-       if (videoPlayer.canSetTime)
-               {
-                   double nuovoTempo = Mathf.Max((float)(videoPlayer.time - 5.0f), 0f);
-                   videoPlayer.time = nuovoTempo;
+       if (!videoPlayer.canSetTime) return;
 
-                   if (audioSourceItaliano != null) audioSourceItaliano.time = (float)nuovoTempo;
-                   if (audioSourceInglese != null) audioSourceInglese.time = (float)nuovoTempo;
+           double nuovoTempo = Math.Max(videoPlayer.time - 5.0f, 0.0);
 
-                   if (subtitleManager != null) subtitleManager.AggiornaSottotitoloDopoSalto(nuovoTempo);
-               }
-           }
+           videoPlayer.time = nuovoTempo;
+           audioSourceItaliano.time = (float)nuovoTempo;
+           audioSourceInglese.time = (float)nuovoTempo;
+
+           if (subtitleManager != null)
+               subtitleManager.AggiornaSottotitoloDopoSalto(nuovoTempo);
+     }
 
 }

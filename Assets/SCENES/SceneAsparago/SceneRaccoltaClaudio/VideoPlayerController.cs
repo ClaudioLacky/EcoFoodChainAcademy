@@ -94,13 +94,25 @@ public class VideoPlayerController : MonoBehaviour
      public void CloseVideo2D()
      {
          videoPlayer2D.Stop();
-         audioSource.Stop();
+         videoPlayer2D.time = 0;
+
          panelVideoPlayer.SetActive(false);
          mainCanvas.SetActive(true);
+
           if (subtitleManager != null)
              {
                  subtitleManager.audioITA.Stop();
                  subtitleManager.audioENG.Stop();
+
+                 subtitleManager.audioITA.time = 0f;
+                 subtitleManager.audioENG.time = 0f;
+
+                 subtitleManager.audioITA.volume = 1f;
+                 subtitleManager.audioENG.volume = 0f;
+
+                 subtitleManager.isItalian = true;
+
+                 subtitleManager.ResetSottotitoli();
              }
 
      }
@@ -115,3 +127,6 @@ public class VideoPlayerController : MonoBehaviour
 
      }
 }
+
+
+

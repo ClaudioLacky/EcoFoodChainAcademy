@@ -160,4 +160,13 @@ public class SubtitleAndAudioManager : MonoBehaviour
             audioITA.Play();
             audioENG.Play();
         }
+
+        public void ResetSottotitoli()
+         {
+            currentSubIndex = 0;
+            LoadSubtitles();
+            UpdateSubtitleText();
+       
+
+         }
 }
