@@ -22,6 +22,8 @@ public class VideoPlayerController : MonoBehaviour
     public string videoURL360;
     public GameObject videoSphere360;
 
+    private bool videoEnded = false;
+
     void Start()
     {
         panelLoading.SetActive(false);
@@ -31,6 +33,8 @@ public class VideoPlayerController : MonoBehaviour
 
         videoPlayer2D.prepareCompleted += OnPrepared2D;
         videoPlayer2D.errorReceived += OnError;
+        videoPlayer2D.loopPointReached += OnVideoFinished;
+
 
         videoPlayer360.prepareCompleted += OnPrepared360;
         videoPlayer360.errorReceived += OnError;
@@ -126,6 +130,19 @@ public class VideoPlayerController : MonoBehaviour
          canvasVideo360.SetActive(false);
 
      }
+
+     void OnVideoFinished(VideoPlayer vp)
+     {
+         videoEnded = true;
+
+         // Ferma anche gli audio
+         if (subtitleManager != null)
+         {
+             subtitleManager.audioITA.Stop();
+             subtitleManager.audioENG.Stop();
+         }
+     }
+
 }
 
 

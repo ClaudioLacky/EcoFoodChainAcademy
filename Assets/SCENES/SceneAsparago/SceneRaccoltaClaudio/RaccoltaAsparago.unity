@@ -5732,7 +5732,7 @@ MonoBehaviour:
   audioSource: {fileID: 727416910}
   canvasVideo360: {fileID: 835341917}
   videoPlayer2D: {fileID: 217598988}
-  videoURL2D: https://ECOFOODCHAIN.b-cdn.net/RaccoltaAsparago/Video2DRaccolta.mp4
+  videoURL2D: https://ECOFOODCHAIN.b-cdn.net/RaccoltaAsparago/Video2DRaccoltaAsparago.mp4
   subtitleManager: {fileID: 1625327294}
   videoPlayer360: {fileID: 913363313}
   videoURL360: https://ECOFOODCHAIN.b-cdn.net/RaccoltaAsparago/Raccoltaasparago360ottimizzato2.mp4

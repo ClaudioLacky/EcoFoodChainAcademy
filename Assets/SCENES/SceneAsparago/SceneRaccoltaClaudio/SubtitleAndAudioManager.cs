@@ -41,21 +41,33 @@ public class SubtitleAndAudioManager : MonoBehaviour
 
    void Update()
    {
-       if (subtitleText == null || timeKeys == null || currentSubIndex >= timeKeys.Count)
-           return;
+      if (subtitleText == null || timeKeys == null || timeKeys.Count == 0)
+              return;
 
-       float currentTime;
+          float currentTime = isItalian ? audioITA.time : audioENG.time;
 
-       if (isItalian)
-           currentTime = audioITA.time;
-       else
-           currentTime = audioENG.time;
+          // 🔁 Se siamo tornati all’inizio (video resettato)
+          if (currentTime < timeKeys[0])
+          {
+              currentSubIndex = 0;
+              UpdateSubtitleText();
+              return;
+          }
 
-       if (currentSubIndex < timeKeys.Count - 1 && currentTime >= timeKeys[currentSubIndex + 1])
-           currentSubIndex++;
+          // 🔁 Se siamo arrivati alla fine e superiamo l’ultimo sottotitolo
+          if (currentTime >= timeKeys[timeKeys.Count - 1])
+          {
+              currentSubIndex = timeKeys.Count - 1;
+              UpdateSubtitleText();
+              return;
+          }
 
-       if (currentSubIndex < timeKeys.Count)
-           subtitleText.text = currentSubtitles[timeKeys[currentSubIndex]];
+          // Avanza l’indice se serve
+          if (currentSubIndex < timeKeys.Count - 1 && currentTime >= timeKeys[currentSubIndex + 1])
+          {
+              currentSubIndex++;
+              UpdateSubtitleText();  // <-- AGGIORNA subito
+          }
    }
 
     void LoadSubtitles()

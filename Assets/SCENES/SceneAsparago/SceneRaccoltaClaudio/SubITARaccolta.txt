@@ -22,6 +22,6 @@
 0.51|perché crescono molto velocemente, 
 0.53|e possono allungarsi anche di diversi centimetri in un solo giorno. 
 0.57|Per questo motivo, durante il periodo di raccolta, 
-1.00|il campo viene controllato quotidianamente. 
-1.04|Dopo la raccolta gli asparagi vengono lavati 
-1.06|e vengono classificati per lunghezza, dimensione e colore.
+0.60|il campo viene controllato quotidianamente. 
+0.64|Dopo la raccolta gli asparagi vengono lavati 
+0.66|e vengono classificati per lunghezza, dimensione e colore.

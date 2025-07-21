@@ -52,17 +52,30 @@ public class VideoUIController : MonoBehaviour
     public void TogglePlayPause()
     {
         if (videoPlayer.isPlaying)
+            {
+                videoPlayer.Pause();
+                audioSourceItaliano.Pause();
+                audioSourceInglese.Pause();
+            }
+            else
+            {
+                // 🔁 Se il video era finito, resettiamo tutto
+                if (videoPlayer.frame >= (long)videoPlayer.frameCount - 1)
                 {
-                    videoPlayer.Pause();
-                    if (audioSourceItaliano.isPlaying) audioSourceItaliano.Pause();
-                    if (audioSourceInglese.isPlaying) audioSourceInglese.Pause();
+                    videoPlayer.time = 0;
+                    audioSourceItaliano.time = 0;
+                    audioSourceInglese.time = 0;
+
+                    if (subtitleManager != null)
+                    {
+                        subtitleManager.ResetSottotitoli();
+                    }
                 }
-                else
-                {
-                    videoPlayer.Play();
-                    if (!audioSourceItaliano.isPlaying && audioSourceItaliano.volume > 0) audioSourceItaliano.Play();
-                    if (!audioSourceInglese.isPlaying && audioSourceInglese.volume > 0) audioSourceInglese.Play();
-                }
+
+                videoPlayer.Play();
+                if (audioSourceItaliano.volume > 0) audioSourceItaliano.Play();
+                if (audioSourceInglese.volume > 0) audioSourceInglese.Play();
+            }
     }
 
     public void SkipForward5()
