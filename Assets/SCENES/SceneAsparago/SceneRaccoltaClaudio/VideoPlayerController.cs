@@ -8,8 +8,10 @@ public class VideoPlayerController : MonoBehaviour
     public GameObject mainCanvas;
     public GameObject panelLoading;
     public GameObject panelVideoPlayer; // per video 2D
-    public AudioSource audioSource;
     public GameObject canvasVideo360;
+    public GameObject canvasVideoDrone;
+    public AudioSource audioSource;
+
 
 
     [Header("Video 2D")]
@@ -21,6 +23,10 @@ public class VideoPlayerController : MonoBehaviour
     public VideoPlayer videoPlayer360;
     public string videoURL360;
     public GameObject videoSphere360;
+
+    [Header("Video Drone")]
+    public VideoPlayer videoPlayerDrone;
+    public string videoURLDrone;
 
     private bool videoEnded = false;
 
@@ -38,6 +44,9 @@ public class VideoPlayerController : MonoBehaviour
 
         videoPlayer360.prepareCompleted += OnPrepared360;
         videoPlayer360.errorReceived += OnError;
+
+        videoPlayerDrone.prepareCompleted += OnPreparedDrone;
+        videoPlayerDrone.errorReceived += OnError;
     }
 
     public void PlayVideo2D()
@@ -67,6 +76,22 @@ public class VideoPlayerController : MonoBehaviour
         videoPlayer360.Prepare();
     }
 
+    public void PlayVideoDrone()
+    {
+        mainCanvas.SetActive(false);
+        panelLoading.SetActive(true);
+        panelVideoPlayer.SetActive(false);
+        
+        canvasVideo360.SetActive(false);
+        videoSphere360.SetActive(false);
+
+        videoPlayerDrone.source = VideoSource.Url;
+        videoPlayerDrone.url = videoURLDrone;
+        videoPlayerDrone.audioOutputMode = VideoAudioOutputMode.None; // Nessun audio
+        videoPlayerDrone.Prepare();
+     }
+
+
     void OnPrepared2D(VideoPlayer vp)
     {
         panelLoading.SetActive(false);
@@ -86,8 +111,18 @@ public class VideoPlayerController : MonoBehaviour
         videoSphere360.SetActive(true);
         canvasVideo360.SetActive(true);
         videoPlayer360.Play();
-        audioSource.Play();
+     
     }
+
+    void OnPreparedDrone(VideoPlayer vp)
+    {
+         panelLoading.SetActive(false);
+         videoSphere360.SetActive(false);
+         panelVideoPlayer.SetActive(false);   // Nasconde il pannello del 2D
+         canvasVideoDrone.SetActive(true);
+         videoPlayerDrone.Play();
+    }
+
 
     void OnError(VideoPlayer vp, string message)
     {
@@ -128,8 +163,17 @@ public class VideoPlayerController : MonoBehaviour
          videoSphere360.SetActive(false);
          mainCanvas.SetActive(true);
          canvasVideo360.SetActive(false);
-
      }
+
+     public void CloseVideoDrone()
+     {
+         audioSource.Stop();
+         videoPlayerDrone.Stop();
+         videoSphere360.SetActive(false);
+         mainCanvas.SetActive(true);
+         canvasVideoDrone.SetActive(false);
+     }
+
 
      void OnVideoFinished(VideoPlayer vp)
      {
