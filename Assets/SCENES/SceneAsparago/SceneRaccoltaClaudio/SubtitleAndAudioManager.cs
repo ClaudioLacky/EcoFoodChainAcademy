@@ -106,11 +106,21 @@ public class SubtitleAndAudioManager : MonoBehaviour
                {
                    audioITA.volume = 0f;
                    audioENG.volume = 1f;
+
+                    float maxTime = audioENG.clip.length - 0.1f;
+                    float timeToSet = (float)currentTime > maxTime ? maxTime : (float)currentTime;
+                    audioENG.time = timeToSet;
+                    audioENG.Play();
                }
                else
                {
                    audioITA.volume = 1f;
                    audioENG.volume = 0f;
+
+                     float maxTime = audioITA.clip.length - 0.1f;
+                     float timeToSet = (float)currentTime > maxTime ? maxTime : (float)currentTime;
+                     audioITA.time = timeToSet;
+                     audioITA.Play();
                }
 
         isItalian = !isItalian;
