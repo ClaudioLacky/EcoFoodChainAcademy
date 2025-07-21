@@ -39,20 +39,24 @@ public class SubtitleAndAudioManager : MonoBehaviour
         audioENG.volume = 0f;
     }
 
-    void Update()
-    {
-        if (subtitleText == null || timeKeys == null || currentSubIndex >= timeKeys.Count)
-                return;
+   void Update()
+   {
+       if (subtitleText == null || timeKeys == null || currentSubIndex >= timeKeys.Count)
+           return;
 
-            subtitleText.text = currentSubtitles[timeKeys[currentSubIndex]];
-        double currentTime = videoPlayer.time;
+       float currentTime;
 
-        if (currentSubIndex < timeKeys.Count - 1 && currentTime >= timeKeys[currentSubIndex + 1])
-            currentSubIndex++;
+       if (isItalian)
+           currentTime = audioITA.time;
+       else
+           currentTime = audioENG.time;
 
-        if (currentSubIndex < timeKeys.Count)
-            subtitleText.text = currentSubtitles[timeKeys[currentSubIndex]];
-    }
+       if (currentSubIndex < timeKeys.Count - 1 && currentTime >= timeKeys[currentSubIndex + 1])
+           currentSubIndex++;
+
+       if (currentSubIndex < timeKeys.Count)
+           subtitleText.text = currentSubtitles[timeKeys[currentSubIndex]];
+   }
 
     void LoadSubtitles()
     {
