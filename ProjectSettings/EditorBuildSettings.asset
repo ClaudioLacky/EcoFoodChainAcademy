@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/SCENES/SceneAsparago/SceneLavorazioneGiuseppe/LavorazioneAsparago.unity
     guid: f83b3dec1a14c574eb4764b7faeaeacd
   - enabled: 1
-    path: Assets/SCENES/KiwiVideosScene.unity
+    path: Assets/SCENES/SceneKiwiValentina/KiwiVideosScene.unity
     guid: 99e022dceaae69a49a93ce0e2ff54a06
   - enabled: 1
     path: Assets/SCENES/SceneAziendaGiuseppe/ScenaAzienda.unity
