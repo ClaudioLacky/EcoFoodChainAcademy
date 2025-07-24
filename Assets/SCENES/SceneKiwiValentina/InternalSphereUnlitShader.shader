@@ -1,4 +1,4 @@
-Shader "Custom/Unlit_InsideSphere"
+Shader "Custom/Unlit_InsideSphere_FixedUV"
 {
     Properties
     {
@@ -7,7 +7,7 @@ Shader "Custom/Unlit_InsideSphere"
     SubShader
     {
         Tags { "RenderType"="Opaque" }
-        Cull Off   // Disattiva il culling, così si vedono anche i triangoli "interni"
+        Cull Off          // Mostra anche la parte interna della sfera
         Lighting Off
         ZWrite On
         ZTest LEqual
@@ -20,6 +20,7 @@ Shader "Custom/Unlit_InsideSphere"
             #include "UnityCG.cginc"
 
             sampler2D _MainTex;
+
             struct appdata
             {
                 float4 vertex : POSITION;
@@ -42,7 +43,9 @@ Shader "Custom/Unlit_InsideSphere"
 
             fixed4 frag (v2f i) : SV_Target
             {
-                return tex2D(_MainTex, i.uv);
+                // Tenere le UV in un range valido [0,1]
+                float2 safeUV = saturate(i.uv * 0.98 + 0.01); // si evitano UV precisi su 0 o 1
+                return tex2D(_MainTex, safeUV);
             }
             ENDCG
         }

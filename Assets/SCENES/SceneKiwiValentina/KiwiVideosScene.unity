@@ -1847,19 +1847,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1867,7 +1867,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -2044,7 +2044,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c9f7c0dc5ebe5a49a6cc0d103616614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/prova360.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/360/potatura_360.MP4
   videoController: {fileID: 813610583}
   subtitlesItaliano: {fileID: 4900000, guid: 008821ef64fec5346a185e128a50fc75, type: 3}
   subtitlesEnglish: {fileID: 4900000, guid: 17b64128ad641bf42b4acf52c5b64a0c, type: 3}
@@ -2603,7 +2603,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2be225c4fb10c714f98242cdfd350a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/WhatsApp%20Video%202025-06-22%20at%2002.29.33.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/2D/raccolta_2D.mp4
   videoPanel: {fileID: 14926906}
   rawImage: {fileID: 1722067131}
   videoPlayer: {fileID: 1510633568}
@@ -2786,7 +2786,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2be225c4fb10c714f98242cdfd350a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/WhatsApp%20Video%202025-06-22%20at%2002.29.33.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/2D/intro_2D.mp4
   videoPanel: {fileID: 14926906}
   rawImage: {fileID: 1722067131}
   videoPlayer: {fileID: 1510633568}
@@ -3081,7 +3081,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c9f7c0dc5ebe5a49a6cc0d103616614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/360_1_Clipchamp.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/360/360_1_Clipchamp.mp4
   videoController: {fileID: 1067772104}
   subtitlesItaliano: {fileID: 4900000, guid: 94466682195c3e84288bb6d7cd683e57, type: 3}
   subtitlesEnglish: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
@@ -3486,7 +3486,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2be225c4fb10c714f98242cdfd350a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/WhatsApp%20Video%202025-06-22%20at%2002.29.33.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/2D/imballaggio_2D.mp4
   videoPanel: {fileID: 14926906}
   rawImage: {fileID: 1722067131}
   videoPlayer: {fileID: 1510633568}
@@ -4038,6 +4038,8 @@ GameObject:
   - component: {fileID: 1373394297}
   - component: {fileID: 1373394296}
   - component: {fileID: 1373394295}
+  - component: {fileID: 1373394299}
+  - component: {fileID: 1373394298}
   m_Layer: 5
   m_Name: DroneButton_1
   m_TagString: Untagged
@@ -4107,7 +4109,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1373394296}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1373394299}
+        m_TargetAssemblyTypeName: VideoLoader, Assembly-CSharp
+        m_MethodName: PlayVideo
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1373394296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4146,6 +4160,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1373394293}
   m_CullTransparentMesh: 1
+--- !u!114 &1373394298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373394293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bfce18b80ee3d84eab9a97344e64c01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  is360Video: 0
+  videoPanel2D: {fileID: 14926906}
+  videoSphere: {fileID: 0}
+  camera360: {fileID: 1431940819}
+  uiCanvas: {fileID: 112220010}
+  videoPlayer: {fileID: 1510633568}
+  ttsAudioSource: {fileID: 913241466}
+  progressBar: {fileID: 215999737}
+  pauseResumeButton: {fileID: 1609175890}
+  closeButton: {fileID: 919696691}
+  toggleSubsButton: {fileID: 1832909420}
+  switchLanguageButton: {fileID: 359871167}
+  forwardButton: {fileID: 1598682946}
+  rewindButton: {fileID: 1988052846}
+  subtitleText: {fileID: 1280235697}
+--- !u!114 &1373394299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373394293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2be225c4fb10c714f98242cdfd350a87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/drone_kiwi.mp4
+  videoPanel: {fileID: 14926906}
+  rawImage: {fileID: 1722067131}
+  videoPlayer: {fileID: 1510633568}
+  videoController: {fileID: 950556014}
+  subtitlesItaliano: {fileID: 4900000, guid: 94466682195c3e84288bb6d7cd683e57, type: 3}
+  subtitlesEnglish: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
+  ttsItalianoClip: {fileID: 8300000, guid: 50e8f154600ee53428e29ed4f7f63add, type: 3}
+  ttsEnglishClip: {fileID: 8300000, guid: f5a038baf2797cb4caec8e19a6d02166, type: 3}
+  loadingText: {fileID: 1466219865}
 --- !u!1 &1405791893
 GameObject:
   m_ObjectHideFlags: 0
@@ -4225,7 +4288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c9f7c0dc5ebe5a49a6cc0d103616614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/prova360.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/360/imballaggio_360.MP4
   videoController: {fileID: 1405791895}
   subtitlesItaliano: {fileID: 4900000, guid: 12ccf48ad57047d42aa3e60ad3e5a7a1, type: 3}
   subtitlesEnglish: {fileID: 4900000, guid: 3a1812a8380233546bc0fb6502491215, type: 3}
@@ -6139,7 +6202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2be225c4fb10c714f98242cdfd350a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/WhatsApp%20Video%202025-06-22%20at%2002.29.33.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/2D/potatura_2D.mp4
   videoPanel: {fileID: 14926906}
   rawImage: {fileID: 1722067131}
   videoPlayer: {fileID: 1510633568}
@@ -6322,7 +6385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c9f7c0dc5ebe5a49a6cc0d103616614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/prova360.mp4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/360/raccolta_360.MP4
   videoController: {fileID: 1981937926}
   subtitlesItaliano: {fileID: 4900000, guid: e7bc9dab3b08dc64796f8304eeba8f40, type: 3}
   subtitlesEnglish: {fileID: 4900000, guid: 2cfae86ab9ec8624a8e1f4677910f2bd, type: 3}
