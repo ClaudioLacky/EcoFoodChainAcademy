@@ -1,9 +1,9 @@
-0.0| Le piante di kiwi prevedono 2 potature:
-0.02| secca in inverno e verde in estate.
-0.04| In estate vengono rimossi manualmente
-0.05| i frutti più piccoli o schiacciati
-0.07| in modo da migliorare l'esposizione alla luce
-0.09| e facilitare la circolazione dell'aria
-0.11| Nel periodo invernale vengono rimossi
-0.12| i rami secchi, danneggiati o malati
-0.15| in quanto i frutti sono prodotti su rami di un anno.
+0.0| LE PIANTE DI KIWI PREVEDONO 2 POTATURE:
+0.02| SECCA IN INVERNO E VERDE IN ESTATE.
+0.04| IN ESTATE VENGONO RIMOSSI MANUALMENTE
+0.05| I FRUTTI PIÙ PICCOLI O SCHIACCIATI
+0.07| IN MODO DA MIGLIORARE L'ESPOSIZIONE ALLA LUCE
+0.09| E FACILITARE LA CIRCOLAZIONE DELL'ARIA
+0.11| NEL PERIODO INVERNALE VENGONO RIMOSSI
+0.12| I RAMI SECCHI, DANNEGGIATI O MALATI
+0.15| IN QUANTO I FRUTTI SONO PRODOTTI SU RAMI DI UN ANNO.

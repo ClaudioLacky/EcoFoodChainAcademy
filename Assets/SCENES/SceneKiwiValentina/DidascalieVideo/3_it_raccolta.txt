@@ -1,10 +1,10 @@
-0.0| La raccolta dei frutti avviene tra settembre e novembre,
-0.03| dipende dalla varietà di kiwi e
-0.04| dal valore di brix che misura il contenuto di
-0.06| solidi solubili nel succo del frutto.
-0.08| Si preferisce la raccolta manuale
-0.09| con l'utilizzo di forbici o tronchesi
-0.11| per recidere il peduncolo
-0.12| rispetto a quella meccanica
-0.13| perché permette di selezionare accuratamente
-0.15| i frutti maturi e riduce i danneggiamenti.
+0.0| LA RACCOLTA DEI FRUTTI AVVIENE TRA SETTEMBRE E NOVEMBRE,
+0.03| DIPENDE DALLA VARIETÀ DI KIWI E
+0.04| DAL VALORE DI BRIX CHE MISURA IL CONTENUTO DI
+0.06| SOLIDI SOLUBILI NEL SUCCO DEL FRUTTO.
+0.08| SI PREFERISCE LA RACCOLTA MANUALE
+0.09| CON L'UTILIZZO DI FORBICI O TRONCHESI
+0.11| PER RECIDERE IL PEDUNCOLO
+0.12| RISPETTO A QUELLA MECCANICA
+0.13| PERCHÉ PERMETTE DI SELEZIONARE ACCURATAMENTE
+0.15| I FRUTTI MATURI E RIDUCE I DANNEGGIAMENTI.

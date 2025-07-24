@@ -1,15 +1,15 @@
-0.0| Let’s see what a kiwi field looks like.
-0.02| The plants are arranged in rows,
-0.04| distance from each other 3-5 meters,
-0.05| to ensure good light exposure
-0.07| and easy handling.
-0.09| They're climbing plants,
-0.10| so they grow around wooden structures
-0.12| These support the weight of branches and fruits.
-0.14| Kiwi is a dioecious plant
-0.16| so it requires a male plant
-0.17| per 7-8 female
-0.18| in order to produce fruits.
-0.20| It requires also a mild climate ,
-0.22| a well-drained clay soil
-0.23| and a careful irrigation management.
+0.0| LET’S SEE WHAT A KIWI FIELD LOOKS LIKE.
+0.02| THE PLANTS ARE ARRANGED IN ROWS,
+0.04| DISTANCE FROM EACH OTHER 3-5 METERS,
+0.05| TO ENSURE GOOD LIGHT EXPOSURE
+0.07| AND EASY HANDLING.
+0.09| THEY'RE CLIMBING PLANTS,
+0.10| SO THEY GROW AROUND WOODEN STRUCTURES
+0.12| THESE SUPPORT THE WEIGHT OF BRANCHES AND FRUITS.
+0.14| KIWI IS A DIOECIOUS PLANT
+0.16| SO IT REQUIRES A MALE PLANT
+0.17| PER 7-8 FEMALE
+0.18| IN ORDER TO PRODUCE FRUITS.
+0.20| IT REQUIRES ALSO A MILD CLIMATE ,
+0.22| A WELL-DRAINED CLAY SOIL
+0.23| AND A CAREFUL IRRIGATION MANAGEMENT.

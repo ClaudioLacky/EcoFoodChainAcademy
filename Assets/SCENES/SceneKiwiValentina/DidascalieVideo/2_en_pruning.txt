@@ -1,9 +1,9 @@
-0.0| Kiwi plants require 2 prunings:
-0.02| the dry one in winter and the green one in summer.
-0.04| In summer the smallest or crushed fruits
-0.06| are manually removed
-0.07| in order to improve exposure to light
-0.09| and facilitate air circulation.
-0.11| In winter the dry, damaged or diseased branches
-0.13| are removed because the fruits are produced
-0.15| on one-year-old branches.
+0.0| KIWI PLANTS REQUIRE 2 PRUNINGS:
+0.02| THE DRY ONE IN WINTER AND THE GREEN ONE IN SUMMER.
+0.04| IN SUMMER THE SMALLEST OR CRUSHED FRUITS
+0.06| ARE MANUALLY REMOVED
+0.07| IN ORDER TO IMPROVE EXPOSURE TO LIGHT
+0.09| AND FACILITATE AIR CIRCULATION.
+0.11| IN WINTER THE DRY, DAMAGED OR DISEASED BRANCHES
+0.13| ARE REMOVED BECAUSE THE FRUITS ARE PRODUCED
+0.15| ON ONE-YEAR-OLD BRANCHES.

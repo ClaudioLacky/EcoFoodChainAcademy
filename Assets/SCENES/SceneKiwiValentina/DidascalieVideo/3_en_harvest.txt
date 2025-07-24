@@ -1,10 +1,10 @@
-0.0| The harvest takes place
-0.02| between September and November,
-0.03| it depends on the kiwi variety and
-0.04| the brix value which measures the content
-0.06| of soluble solids in the fruit juice.
-0.08| Manual collection is preferred
-0.09| compared to the mechanical
-0.10| because it allows you to select carefully
-0.12| the ripe fruit and reduces damage.
-0.14| So scissors are used to cut off the stalk.
+0.0| THE HARVEST TAKES PLACE  
+0.02| BETWEEN SEPTEMBER AND NOVEMBER,  
+0.03| IT DEPENDS ON THE KIWI VARIETY AND  
+0.04| THE BRIX VALUE WHICH MEASURES THE CONTENT  
+0.06| OF SOLUBLE SOLIDS IN THE FRUIT JUICE.  
+0.08| MANUAL COLLECTION IS PREFERRED  
+0.09| COMPARED TO THE MECHANICAL  
+0.10| BECAUSE IT ALLOWS YOU TO SELECT CAREFULLY  
+0.12| THE RIPE FRUIT AND REDUCES DAMAGE.  
+0.14| SO SCISSORS ARE USED TO CUT OFF THE STALK.
