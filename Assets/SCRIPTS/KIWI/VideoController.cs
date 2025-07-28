@@ -101,20 +101,19 @@ public class VideoController : MonoBehaviour
 
     private void ResetButtonStates()
     {
-        // Resetta lo stato visivo di tutti i pulsanti
         UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void PlayVideo(string videoURL, TextAsset subtitlesIt = null, TextAsset subtitlesEn = null,
                      AudioClip ttsIt = null, AudioClip ttsEn = null)
     {
+        StopAndHideVideo();
+
         if (videoPlayer == null || string.IsNullOrEmpty(videoURL))
         {
             Debug.LogError("VideoPlayer o URL mancante!");
             return;
         }
-
-        StopAndHideVideo();
 
         _subtitlesItaliano = subtitlesIt;
         _subtitlesEnglish = subtitlesEn;
@@ -124,12 +123,23 @@ public class VideoController : MonoBehaviour
         italianSubtitlesList = _subtitlesItaliano != null ? LoadSubtitles(_subtitlesItaliano) : new List<KeyValuePair<double, string>>();
         englishSubtitlesList = _subtitlesEnglish != null ? LoadSubtitles(_subtitlesEnglish) : new List<KeyValuePair<double, string>>();
         currentSubtitlesList = italianSubtitlesList;
+        isItalian = true;
 
+        if (subtitleText != null)
+            subtitleText.text = "";
+
+        if (ttsAudioSource != null)
+        {
+            ttsAudioSource.Stop();
+            ttsAudioSource.clip = null;
+            ttsAudioSource.time = 0f;
+        }
+
+        videoPlayer.Stop();
         videoPlayer.url = videoURL;
         _isPaused = false;
         _audioPauseTime = 0f;
 
-        // Collega qui il bottone pausa/ripresa in modo sicuro
         if (pauseResumeButton != null)
         {
             pauseResumeButton.onClick.RemoveAllListeners();
@@ -156,9 +166,20 @@ public class VideoController : MonoBehaviour
     void OnVideoPrepared(VideoPlayer vp)
     {
         _isPaused = false;
-
         vp.Play();
-        PlayTTS();
+
+        if (ttsAudioSource != null)
+        {
+            AudioClip clip = isItalian ? _ttsItalianoClip : _ttsEnglishClip;
+            if (clip != null)
+            {
+                clip.LoadAudioData();
+                ttsAudioSource.Stop();
+                ttsAudioSource.clip = clip;
+                ttsAudioSource.time = Mathf.Clamp((float)vp.time, 0f, clip.length);
+                ttsAudioSource.Play();
+            }
+        }
 
         if (progressCoroutine != null) StopCoroutine(progressCoroutine);
         progressCoroutine = StartCoroutine(UpdateProgressBar());
@@ -170,49 +191,30 @@ public class VideoController : MonoBehaviour
         ResetButtonStates();
     }
 
-    private void PlayTTS()
-    {
-        if (ttsAudioSource != null)
-        {
-            AudioClip clip = isItalian ? _ttsItalianoClip : _ttsEnglishClip;
-            if (clip != null)
-            {
-                ttsAudioSource.clip = clip;
-                ttsAudioSource.time = Mathf.Clamp((float)videoPlayer.time, 0f, clip.length);
-                if (!_isPaused)
-                {
-                    ttsAudioSource.Stop(); // evita sovrapposizioni
-                    ttsAudioSource.Play();
-                }
-            }
-        }
-    }
-
     public void TogglePlayPause()
     {
         if (videoPlayer == null || !videoPlayer.isPrepared) return;
 
         if (_isPaused)
         {
-            videoPlayer.Play(); // Ripresa video
+            videoPlayer.Play();
 
             if (ttsAudioSource != null && ttsAudioSource.clip != null)
             {
-                // Riavvio audio
-                ttsAudioSource.Stop(); // Ferma completamente
-                ttsAudioSource.time = (float)videoPlayer.time; // Imposta il tempo corrente
-                ttsAudioSource.Play(); // Riavvia
+                ttsAudioSource.Stop();
+                ttsAudioSource.time = (float)videoPlayer.time;
+                ttsAudioSource.Play();
             }
             _isPaused = false;
         }
         else
         {
-            videoPlayer.Pause();  // Pausa video
+            videoPlayer.Pause();
 
             if (ttsAudioSource != null && ttsAudioSource.isPlaying)
             {
-                _audioPauseTime = ttsAudioSource.time; // Salvataggio tempo
-                ttsAudioSource.Stop(); // Ferma invece di mettere in pausa
+                _audioPauseTime = ttsAudioSource.time;
+                ttsAudioSource.Stop();
             }
             _isPaused = true;
         }
@@ -220,6 +222,7 @@ public class VideoController : MonoBehaviour
         UpdatePauseResumeButtonText();
         ResetButtonStates();
     }
+
     void Update()
     {
         bool isActive = is360Video ?
@@ -254,7 +257,11 @@ public class VideoController : MonoBehaviour
         {
             ttsAudioSource.Stop();
             if (ttsAudioSource.clip != null)
+            {
                 ttsAudioSource.time = 0f;
+                ttsAudioSource.clip.UnloadAudioData();
+            }
+            ttsAudioSource.clip = null;
         }
 
         if (is360Video)
@@ -285,6 +292,14 @@ public class VideoController : MonoBehaviour
 
         UpdatePauseResumeButtonText();
         ResetButtonStates();
+
+        _subtitlesItaliano = null;
+        _subtitlesEnglish = null;
+        _ttsItalianoClip = null;
+        _ttsEnglishClip = null;
+        italianSubtitlesList = null;
+        englishSubtitlesList = null;
+        currentSubtitlesList = null;
     }
 
     void SkipTime(float seconds)
@@ -319,17 +334,15 @@ public class VideoController : MonoBehaviour
         if (ttsAudioSource != null)
         {
             float currentTime = 0f;
-            if (videoPlayer != null && ttsAudioSource.clip != null)
-            {
-                currentTime = Mathf.Clamp((float)videoPlayer.time, 0f, ttsAudioSource.clip.length);
-            }
+            if (videoPlayer != null)
+                currentTime = Mathf.Clamp((float)videoPlayer.time, 0f, ttsAudioSource.clip != null ? ttsAudioSource.clip.length : 0f);
 
             AudioClip newClip = isItalian ? _ttsItalianoClip : _ttsEnglishClip;
             if (newClip != null)
             {
+                ttsAudioSource.Stop();
                 ttsAudioSource.clip = newClip;
                 ttsAudioSource.time = currentTime;
-
                 if (videoPlayer != null && videoPlayer.isPlaying && !_isPaused)
                     ttsAudioSource.Play();
             }

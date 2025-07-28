@@ -1911,7 +1911,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8ef87fe0f442b484aa852dc8f63b3899, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4279,7 +4279,7 @@ MonoBehaviour:
   videoPanel: {fileID: 14926906}
   rawImage: {fileID: 1722067131}
   videoPlayer: {fileID: 1510633568}
-  videoController: {fileID: 950556014}
+  videoController: {fileID: 1373394298}
   subtitlesItaliano: {fileID: 4900000, guid: 94466682195c3e84288bb6d7cd683e57, type: 3}
   subtitlesEnglish: {fileID: 4900000, guid: 83354a490d7ac874c80d71d9444317ce, type: 3}
   ttsItalianoClip: {fileID: 8300000, guid: 50e8f154600ee53428e29ed4f7f63add, type: 3}
