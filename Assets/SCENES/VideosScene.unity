@@ -1511,8 +1511,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 398, y: -139}
-  m_SizeDelta: {x: 401.24, y: 93.351}
+  m_AnchoredPosition: {x: 398, y: -233}
+  m_SizeDelta: {x: 505.963, y: 109.059}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &962664788
 MonoBehaviour:
@@ -1590,7 +1590,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Azienda
+  m_text: Giardinetto
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26c6112f9f1a4354d85daa6544d50437, type: 2}
   m_sharedMaterial: {fileID: 1045505132865150485, guid: 26c6112f9f1a4354d85daa6544d50437, type: 2}
@@ -1617,8 +1617,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 99
-  m_fontSizeBase: 99
+  m_fontSize: 84.48
+  m_fontSizeBase: 84.48
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2044,8 +2044,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 398, y: 116}
-  m_SizeDelta: {x: 401.24, y: 93.353}
+  m_AnchoredPosition: {x: 398, y: 66}
+  m_SizeDelta: {x: 401.24, y: 101.444}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1195848647
 MonoBehaviour:
