@@ -8,12 +8,14 @@ using System.Linq;
 
 public class VideoController : MonoBehaviour
 {
+    [Header("Generale")]
     public bool is360Video = false;
     public GameObject videoPanel2D;
     public GameObject videoSphere;
     public Camera camera360;
     public Canvas uiCanvas;
 
+    [Header("Controllori")]
     public VideoPlayer videoPlayer;
     public AudioSource ttsAudioSource;
     public Slider progressBar;
@@ -25,6 +27,7 @@ public class VideoController : MonoBehaviour
     public Button rewindButton;
     public TMP_Text subtitleText;
 
+    [Header("Sottotitoli")]
     private TextAsset _subtitlesItaliano;
     private TextAsset _subtitlesEnglish;
     private AudioClip _ttsItalianoClip;
@@ -113,6 +116,10 @@ public class VideoController : MonoBehaviour
 
         if (videoPlayer == null || string.IsNullOrEmpty(videoURL))
             return;
+        {
+            Debug.LogError("VideoPlayer o URL mancante!");
+            return;
+        }
 
         _subtitlesItaliano = subtitlesIt;
         _subtitlesEnglish = subtitlesEn;
