@@ -304,18 +304,24 @@ public class VideoController : MonoBehaviour
 
     void SkipTime(float seconds)
     {
-        if (!videoPlayer.isPrepared) return;
+        if (videoPlayer == null || !videoPlayer.isPrepared || videoPlayer.length <= 0)
+            return;
 
         double newTime = videoPlayer.time + seconds;
-        newTime = Mathf.Clamp((float)newTime, 0f, (float)videoPlayer.length);
-
+        newTime = Mathf.Clamp((float)newTime, 0f, (float)videoPlayer.length - 0.1f);
         videoPlayer.time = newTime;
 
         if (ttsAudioSource != null && ttsAudioSource.clip != null)
         {
-            ttsAudioSource.time = Mathf.Clamp((float)newTime, 0f, ttsAudioSource.clip.length);
-            if (videoPlayer.isPlaying && !ttsAudioSource.isPlaying && !_isPaused)
-                ttsAudioSource.Play();
+            float ttsLength = ttsAudioSource.clip.length;
+            float clampedTime = Mathf.Clamp((float)newTime, 0f, ttsLength - 0.1f);
+            ttsAudioSource.time = clampedTime;
+
+            if (videoPlayer.isPlaying && !_isPaused)
+            {
+                if (!ttsAudioSource.isPlaying)
+                    ttsAudioSource.Play();
+            }
         }
     }
 
