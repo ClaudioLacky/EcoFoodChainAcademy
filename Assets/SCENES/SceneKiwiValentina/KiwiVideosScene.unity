@@ -4275,7 +4275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2be225c4fb10c714f98242cdfd350a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/drone_kiwi.MP4
+  videoURL: https://ECOFOODCHAIN.b-cdn.net/KIWI/droneKiwi.mp4
   videoPanel: {fileID: 14926906}
   rawImage: {fileID: 1722067131}
   videoPlayer: {fileID: 1510633568}
