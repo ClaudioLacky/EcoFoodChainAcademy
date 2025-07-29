@@ -15,7 +15,7 @@ public class VideoController : MonoBehaviour
     public Camera camera360;
     public Canvas uiCanvas;
 
-    [Header("Controllori")]
+    [Header("Riferimenti")]
     public VideoPlayer videoPlayer;
     public AudioSource ttsAudioSource;
     public Slider progressBar;
@@ -27,7 +27,6 @@ public class VideoController : MonoBehaviour
     public Button rewindButton;
     public TMP_Text subtitleText;
 
-    [Header("Sottotitoli")]
     private TextAsset _subtitlesItaliano;
     private TextAsset _subtitlesEnglish;
     private AudioClip _ttsItalianoClip;
@@ -106,19 +105,23 @@ public class VideoController : MonoBehaviour
     }
 
     public void PlayVideo(string videoURL, TextAsset subtitlesIt = null, TextAsset subtitlesEn = null,
-                     AudioClip ttsIt = null, AudioClip ttsEn = null)
+                      AudioClip ttsIt = null, AudioClip ttsEn = null)
     {
         StopAndHideVideo();
 
-        Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-        Screen.fullScreen = true;
-
-        if (videoPlayer == null || string.IsNullOrEmpty(videoURL))
-            return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+    if (!Screen.fullScreen)
+        Application.ExternalEval("document.getElementById('unity-canvas').requestFullscreen();");
+#else
+        if (!Screen.fullScreen)
         {
-            Debug.LogError("VideoPlayer o URL mancante!");
-            return;
+            Screen.fullScreen = true;
+            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
         }
+#endif
+
+        if (videoPlayer == null || string.IsNullOrEmpty(videoURL)) return;
+
         _subtitlesItaliano = subtitlesIt;
         _subtitlesEnglish = subtitlesEn;
         _ttsItalianoClip = ttsIt;
@@ -129,8 +132,7 @@ public class VideoController : MonoBehaviour
         currentSubtitlesList = italianSubtitlesList;
         isItalian = true;
 
-        if (subtitleText != null)
-            subtitleText.text = "";
+        if (subtitleText != null) subtitleText.text = "";
 
         if (ttsAudioSource != null)
         {
@@ -166,6 +168,8 @@ public class VideoController : MonoBehaviour
 
         videoPlayer.Prepare();
     }
+
+
 
     void OnVideoPrepared(VideoPlayer vp)
     {
@@ -242,7 +246,6 @@ public class VideoController : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Screen.fullScreen = false;
             StopAndHideVideo();
         }
         if (Input.GetKeyDown(KeyCode.C)) ToggleSubtitles();
@@ -297,6 +300,8 @@ public class VideoController : MonoBehaviour
             StopCoroutine(subtitleCoroutine);
             subtitleCoroutine = null;
         }
+
+        Screen.fullScreen = false;
 
         UpdatePauseResumeButtonText();
         ResetButtonStates();
