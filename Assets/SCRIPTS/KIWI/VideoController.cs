@@ -42,7 +42,6 @@ public class VideoController : MonoBehaviour
     private bool _isPaused = false;
     private float _audioPauseTime = 0f;
     private float _lastInputTime = 0f;
-    private bool wasFullscreen = false;
     private const float INPUT_COOLDOWN = 0.3f;
 
     private Coroutine subtitleCoroutine;
@@ -120,7 +119,6 @@ public class VideoController : MonoBehaviour
             Debug.LogError("VideoPlayer o URL mancante!");
             return;
         }
-
         _subtitlesItaliano = subtitlesIt;
         _subtitlesEnglish = subtitlesEn;
         _ttsItalianoClip = ttsIt;
@@ -242,23 +240,16 @@ public class VideoController : MonoBehaviour
             _lastInputTime = Time.time;
             TogglePlayPause();
         }
-
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Screen.fullScreen = false;
+            StopAndHideVideo();
+        }
         if (Input.GetKeyDown(KeyCode.C)) ToggleSubtitles();
         if (Input.GetKeyDown(KeyCode.L)) SwitchLanguage();
         if (Input.GetKeyDown(KeyCode.RightArrow)) SkipTime(5);
         if (Input.GetKeyDown(KeyCode.LeftArrow)) SkipTime(-5);
-
-        if (Screen.fullScreen)
-        {
-            wasFullscreen = true;
-        }
-        else if (wasFullscreen)
-        {
-            wasFullscreen = false;
-            StopAndHideVideo();
-        }
     }
-
 
     public void StopAndHideVideo()
     {
