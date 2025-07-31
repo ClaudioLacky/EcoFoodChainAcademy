@@ -52,7 +52,17 @@ public class VideoLoader : MonoBehaviour
         videoPlayer.url = videoURL;
         videoPlayer.Prepare();
 
-        // Passa tutti i parametri al VideoController
+        // Attende che il video sia pronto
+        while (!videoPlayer.isPrepared)
+            yield return null;
+
+        if (loadingText != null)
+            loadingText.gameObject.SetActive(false);
+
+        if (rawImage != null)
+            rawImage.texture = videoPlayer.texture;
+
+        // Passa tutto al controller
         if (videoController != null)
         {
             videoController.is360Video = false;

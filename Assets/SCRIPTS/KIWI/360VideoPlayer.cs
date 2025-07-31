@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
 using TMPro;
+using System.Collections.Generic;
+using System.Collections;
 
 public class Video360Player : MonoBehaviour
 {
@@ -59,11 +61,29 @@ public class Video360Player : MonoBehaviour
         if (videoController == null || string.IsNullOrEmpty(videoURL))
             return;
 
+        StartCoroutine(Play360VideoRoutine());
+    }
+
+    private IEnumerator Play360VideoRoutine()
+    {
         videoController.is360Video = true;
 
         if (loadingText != null)
             loadingText.gameObject.SetActive(true);
 
+        // Imposta URL e prepara
+        videoController.videoPlayer.source = VideoSource.Url;
+        videoController.videoPlayer.url = videoURL;
+        videoController.videoPlayer.Prepare();
+
+        // Aspetta che sia pronto
+        while (!videoController.videoPlayer.isPrepared)
+            yield return null;
+
+        if (loadingText != null)
+            loadingText.gameObject.SetActive(false);
+
+        // Ora esegue PlayVideo con tutti i dati corretti
         videoController.PlayVideo(videoURL, subtitlesItaliano, subtitlesEnglish, ttsItalianoClip, ttsEnglishClip);
 
         currentXRotation = videoController.camera360.transform.localEulerAngles.x;
