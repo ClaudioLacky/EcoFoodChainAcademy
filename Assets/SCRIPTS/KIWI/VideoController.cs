@@ -46,8 +46,6 @@ public class VideoController : MonoBehaviour
     private Coroutine subtitleCoroutine;
     private Coroutine progressCoroutine;
 
-    private bool _wasFullscreenBefore = false;
-
     void Start()
     {
         closeButton.onClick.AddListener(() => {
@@ -110,20 +108,6 @@ public class VideoController : MonoBehaviour
                       AudioClip ttsIt = null, AudioClip ttsEn = null)
     {
         StopAndHideVideo();
-
-        _wasFullscreenBefore = Screen.fullScreen;
-
-#if UNITY_WEBGL && !UNITY_EDITOR
-    if (!Screen.fullScreen)
-    {
-        Application.ExternalEval("document.getElementById('unity-canvas').requestFullscreen();");
-    }
-#else
-        if (!Screen.fullScreen)
-        {
-            Screen.fullScreen = true;
-        }
-#endif
 
         if (videoPlayer == null || string.IsNullOrEmpty(videoURL)) return;
 
@@ -303,9 +287,6 @@ public class VideoController : MonoBehaviour
             StopCoroutine(subtitleCoroutine);
             subtitleCoroutine = null;
         }
-
-        if (!_wasFullscreenBefore)
-            Screen.fullScreen = false;
 
         UpdatePauseResumeButtonText();
         ResetButtonStates();
