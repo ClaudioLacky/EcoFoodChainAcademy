@@ -31,6 +31,8 @@ public class VideoController : MonoBehaviour
     private TextAsset _subtitlesEnglish;
     private AudioClip _ttsItalianoClip;
     private AudioClip _ttsEnglishClip;
+    private RawImage _rawImage;
+    private TMP_Text _loadingText;
 
     private List<KeyValuePair<double, string>> italianSubtitlesList;
     private List<KeyValuePair<double, string>> englishSubtitlesList;
@@ -45,6 +47,10 @@ public class VideoController : MonoBehaviour
 
     private Coroutine subtitleCoroutine;
     private Coroutine progressCoroutine;
+
+    private bool _isAudioPrepared = false;
+    private bool _isSubtitlesPrepared = false;
+    private bool _isVideoPrepared = false;
 
     void Start()
     {
@@ -88,9 +94,6 @@ public class VideoController : MonoBehaviour
         if (subtitleText != null)
             subtitleText.enabled = subtitlesEnabled;
 
-        if (videoPlayer != null)
-            videoPlayer.prepareCompleted += OnVideoPrepared;
-
         if (videoPanel2D != null)
             videoPanel2D.SetActive(false);
         if (videoSphere != null)
@@ -105,75 +108,130 @@ public class VideoController : MonoBehaviour
     }
 
     public void PlayVideo(string videoURL, TextAsset subtitlesIt = null, TextAsset subtitlesEn = null,
-                      AudioClip ttsIt = null, AudioClip ttsEn = null)
+                      AudioClip ttsIt = null, AudioClip ttsEn = null, RawImage rawImage = null, TMP_Text loadingText = null)
     {
         StopAndHideVideo();
 
         if (videoPlayer == null || string.IsNullOrEmpty(videoURL)) return;
 
+        InitializeVideoData(subtitlesIt, subtitlesEn, ttsIt, ttsEn, rawImage, loadingText);
+
+        _isAudioPrepared = false;
+        _isSubtitlesPrepared = false;
+        _isVideoPrepared = false;
+
+        StartCoroutine(PrepareAllResources(videoURL));
+    }
+
+    private void InitializeVideoData(TextAsset subtitlesIt, TextAsset subtitlesEn, AudioClip ttsIt, AudioClip ttsEn, RawImage rawImage, TMP_Text loadingText)
+    {
         _subtitlesItaliano = subtitlesIt;
         _subtitlesEnglish = subtitlesEn;
         _ttsItalianoClip = ttsIt;
         _ttsEnglishClip = ttsEn;
-
-        italianSubtitlesList = _subtitlesItaliano != null ? LoadSubtitles(_subtitlesItaliano) : new List<KeyValuePair<double, string>>();
-        englishSubtitlesList = _subtitlesEnglish != null ? LoadSubtitles(_subtitlesEnglish) : new List<KeyValuePair<double, string>>();
-        currentSubtitlesList = italianSubtitlesList;
-        isItalian = true;
+        _rawImage = rawImage;
+        _loadingText = loadingText;
 
         if (subtitleText != null) subtitleText.text = "";
-
         if (ttsAudioSource != null)
         {
             ttsAudioSource.Stop();
+            if (ttsAudioSource.clip != null)
+            {
+                ttsAudioSource.clip.UnloadAudioData();
+            }
             ttsAudioSource.clip = null;
             ttsAudioSource.time = 0f;
         }
 
-        videoPlayer.Stop();
-        videoPlayer.url = videoURL;
-        _isPaused = false;
-        _audioPauseTime = 0f;
+        italianSubtitlesList = null;
+        englishSubtitlesList = null;
+        currentSubtitlesList = null;
+    }
 
-        if (pauseResumeButton != null)
-        {
-            pauseResumeButton.onClick.RemoveAllListeners();
-            pauseResumeButton.onClick.AddListener(() => {
-                TogglePlayPause();
-                ResetButtonStates();
-            });
-        }
+    public bool IsReady()
+    {
+        return _isVideoPrepared && _isAudioPrepared && _isSubtitlesPrepared;
+    }
 
+    private IEnumerator PrepareAllResources(string videoURL)
+    {
         if (is360Video)
         {
             if (videoSphere != null) videoSphere.SetActive(true);
             if (camera360 != null) camera360.gameObject.SetActive(true);
-            if (uiCanvas != null) uiCanvas.enabled = false;
         }
         else
         {
             if (videoPanel2D != null) videoPanel2D.SetActive(true);
         }
 
+        videoPlayer.Stop();
+        videoPlayer.url = videoURL;
         videoPlayer.Prepare();
+        while (!videoPlayer.isPrepared)
+        {
+            yield return null;
+        }
+        _isVideoPrepared = true;
+
+        italianSubtitlesList = _subtitlesItaliano != null ? LoadSubtitles(_subtitlesItaliano) : new List<KeyValuePair<double, string>>();
+        englishSubtitlesList = _subtitlesEnglish != null ? LoadSubtitles(_subtitlesEnglish) : new List<KeyValuePair<double, string>>();
+        currentSubtitlesList = isItalian ? italianSubtitlesList : englishSubtitlesList;
+        _isSubtitlesPrepared = (currentSubtitlesList != null);
+
+        AudioClip clip = isItalian ? _ttsItalianoClip : _ttsEnglishClip;
+        if (clip != null)
+        {
+            clip.LoadAudioData();
+            while (!clip.isReadyToPlay)
+            {
+                yield return null;
+            }
+            ttsAudioSource.clip = clip;
+            _isAudioPrepared = true;
+        }
+        else
+        {
+            _isAudioPrepared = true;
+        }
+
+        StartCoroutine(PlayWhenReady());
     }
 
-    void OnVideoPrepared(VideoPlayer vp)
+    private IEnumerator PlayWhenReady()
     {
-        _isPaused = false;
-        vp.Play();
-
-        if (ttsAudioSource != null)
+        while (!_isVideoPrepared || !_isAudioPrepared || !_isSubtitlesPrepared)
         {
-            AudioClip clip = isItalian ? _ttsItalianoClip : _ttsEnglishClip;
-            if (clip != null)
+            yield return null;
+        }
+
+        _isPaused = false;
+
+        if (is360Video)
+        {
+            if (uiCanvas != null) uiCanvas.enabled = false;
+        }
+        else
+        {
+            if (_rawImage != null)
             {
-                clip.LoadAudioData();
-                ttsAudioSource.Stop();
-                ttsAudioSource.clip = clip;
-                ttsAudioSource.time = Mathf.Clamp((float)vp.time, 0f, clip.length);
-                ttsAudioSource.Play();
+                _rawImage.texture = videoPlayer.texture;
             }
+        }
+
+        if (_loadingText != null)
+        {
+            _loadingText.gameObject.SetActive(false);
+        }
+
+        videoPlayer.Play();
+
+        if (ttsAudioSource != null && ttsAudioSource.clip != null)
+        {
+            ttsAudioSource.Stop();
+            ttsAudioSource.time = Mathf.Clamp((float)videoPlayer.time, 0f, ttsAudioSource.clip.length);
+            ttsAudioSource.Play();
         }
 
         if (progressCoroutine != null) StopCoroutine(progressCoroutine);
@@ -188,7 +246,7 @@ public class VideoController : MonoBehaviour
 
     public void TogglePlayPause()
     {
-        if (videoPlayer == null || !videoPlayer.isPrepared) return;
+        if (videoPlayer == null || !IsReady()) return;
 
         if (_isPaused)
         {
@@ -276,6 +334,9 @@ public class VideoController : MonoBehaviour
         if (subtitleText != null)
             subtitleText.text = "";
 
+        if (_loadingText != null)
+            _loadingText.gameObject.SetActive(false);
+
         if (progressCoroutine != null)
         {
             StopCoroutine(progressCoroutine);
@@ -298,11 +359,15 @@ public class VideoController : MonoBehaviour
         italianSubtitlesList = null;
         englishSubtitlesList = null;
         currentSubtitlesList = null;
+
+        _isAudioPrepared = false;
+        _isSubtitlesPrepared = false;
+        _isVideoPrepared = false;
     }
 
     void SkipTime(float seconds)
     {
-        if (videoPlayer == null || !videoPlayer.isPrepared || videoPlayer.length <= 0)
+        if (videoPlayer == null || !IsReady() || videoPlayer.length <= 0)
             return;
 
         double newTime = videoPlayer.time + seconds;
@@ -332,24 +397,21 @@ public class VideoController : MonoBehaviour
 
     void SwitchLanguage()
     {
+        if (ttsAudioSource == null || videoPlayer == null || !IsReady()) return;
+
         isItalian = !isItalian;
         currentSubtitlesList = isItalian ? italianSubtitlesList : englishSubtitlesList;
 
-        if (ttsAudioSource != null)
-        {
-            float currentTime = 0f;
-            if (videoPlayer != null)
-                currentTime = Mathf.Clamp((float)videoPlayer.time, 0f, ttsAudioSource.clip != null ? ttsAudioSource.clip.length : 0f);
+        float currentTime = Mathf.Clamp((float)videoPlayer.time, 0f, ttsAudioSource.clip != null ? ttsAudioSource.clip.length : 0f);
 
-            AudioClip newClip = isItalian ? _ttsItalianoClip : _ttsEnglishClip;
-            if (newClip != null)
-            {
-                ttsAudioSource.Stop();
-                ttsAudioSource.clip = newClip;
-                ttsAudioSource.time = currentTime;
-                if (videoPlayer != null && videoPlayer.isPlaying && !_isPaused)
-                    ttsAudioSource.Play();
-            }
+        AudioClip newClip = isItalian ? _ttsItalianoClip : _ttsEnglishClip;
+        if (newClip != null)
+        {
+            ttsAudioSource.Stop();
+            ttsAudioSource.clip = newClip;
+            ttsAudioSource.time = currentTime;
+            if (videoPlayer.isPlaying && !_isPaused)
+                ttsAudioSource.Play();
         }
 
         if (subtitleText != null && subtitlesEnabled && currentSubtitlesList != null)
@@ -368,6 +430,7 @@ public class VideoController : MonoBehaviour
 
     IEnumerator SubtitleCoroutine()
     {
+        string lastSubtitle = "";
         while (true)
         {
             bool isActive = is360Video ?
@@ -389,8 +452,11 @@ public class VideoController : MonoBehaviour
                     break;
             }
 
-            if (subtitleText != null)
+            if (subtitleText != null && currentSubtitle != lastSubtitle)
+            {
                 subtitleText.text = currentSubtitle;
+                lastSubtitle = currentSubtitle;
+            }
 
             yield return new WaitForSeconds(0.1f);
         }
@@ -422,7 +488,7 @@ public class VideoController : MonoBehaviour
                 (videoSphere != null && videoSphere.activeSelf) :
                 (videoPanel2D != null && videoPanel2D.activeSelf);
 
-            if (!isActive || !videoPlayer.isPrepared || videoPlayer.length <= 0 || progressBar == null)
+            if (!isActive || !IsReady() || videoPlayer.length <= 0 || progressBar == null)
             {
                 yield return null;
                 continue;

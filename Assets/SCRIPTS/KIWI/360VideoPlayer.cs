@@ -38,11 +38,6 @@ public class Video360Player : MonoBehaviour
 
         if (loadingText != null)
             loadingText.gameObject.SetActive(false);
-
-        if (videoController != null && videoController.videoPlayer != null)
-        {
-            videoController.videoPlayer.prepareCompleted += OnVideoPrepared;
-        }
     }
 
     void Update()
@@ -71,29 +66,18 @@ public class Video360Player : MonoBehaviour
         if (loadingText != null)
             loadingText.gameObject.SetActive(true);
 
-        // Imposta URL e prepara
-        videoController.videoPlayer.source = VideoSource.Url;
-        videoController.videoPlayer.url = videoURL;
-        videoController.videoPlayer.Prepare();
+        videoController.PlayVideo(videoURL, subtitlesItaliano, subtitlesEnglish, ttsItalianoClip, ttsEnglishClip, null, loadingText);
 
-        // Aspetta che sia pronto
-        while (!videoController.videoPlayer.isPrepared)
+        while (!videoController.IsReady())
+        {
             yield return null;
+        }
 
         if (loadingText != null)
             loadingText.gameObject.SetActive(false);
-
-        // Ora esegue PlayVideo con tutti i dati corretti
-        videoController.PlayVideo(videoURL, subtitlesItaliano, subtitlesEnglish, ttsItalianoClip, ttsEnglishClip);
 
         currentXRotation = videoController.camera360.transform.localEulerAngles.x;
         if (currentXRotation > 180f) currentXRotation -= 360f;
-    }
-
-    void OnVideoPrepared(VideoPlayer vp)
-    {
-        if (loadingText != null)
-            loadingText.gameObject.SetActive(false);
     }
 
     void HandleInput()

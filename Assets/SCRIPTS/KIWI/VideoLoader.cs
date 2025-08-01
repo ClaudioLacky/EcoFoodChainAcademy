@@ -26,9 +26,10 @@ public class VideoLoader : MonoBehaviour
     void Start()
     {
         videoPanel.SetActive(false);
-
-        videoPlayer.errorReceived += OnVideoError;
-        videoPlayer.prepareCompleted += OnPrepared;
+        if (videoPlayer != null)
+        {
+            videoPlayer.errorReceived += OnVideoError;
+        }
     }
 
     public void PlayVideo()
@@ -38,8 +39,6 @@ public class VideoLoader : MonoBehaviour
 
     private IEnumerator PlayVideoRoutine()
     {
-        videoPanel.SetActive(true);
-
         if (loadingText != null)
         {
             loadingText.text = "CARICAMENTO IN CORSO...";
@@ -48,35 +47,19 @@ public class VideoLoader : MonoBehaviour
 
         yield return null;
 
-        videoPlayer.source = VideoSource.Url;
-        videoPlayer.url = videoURL;
-        videoPlayer.Prepare();
-
-        // Attende che il video sia pronto
-        while (!videoPlayer.isPrepared)
-            yield return null;
-
-        if (loadingText != null)
-            loadingText.gameObject.SetActive(false);
-
-        if (rawImage != null)
-            rawImage.texture = videoPlayer.texture;
-
-        // Passa tutto al controller
         if (videoController != null)
         {
             videoController.is360Video = false;
-            videoController.PlayVideo(videoURL, subtitlesItaliano, subtitlesEnglish, ttsItalianoClip, ttsEnglishClip);
+            videoController.PlayVideo(videoURL, subtitlesItaliano, subtitlesEnglish, ttsItalianoClip, ttsEnglishClip, rawImage);
         }
-    }
 
-    private void OnPrepared(VideoPlayer vp)
-    {
+        while (videoController != null && !videoController.IsReady())
+        {
+            yield return null;
+        }
+
         if (loadingText != null)
             loadingText.gameObject.SetActive(false);
-
-        if (rawImage != null)
-            rawImage.texture = vp.texture;
     }
 
     void OnVideoError(VideoPlayer vp, string message)
