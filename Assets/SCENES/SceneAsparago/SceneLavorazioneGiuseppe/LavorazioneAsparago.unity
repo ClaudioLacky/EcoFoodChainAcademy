@@ -5605,7 +5605,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3191098811724728988, guid: ea0724bd610884140b90e49c9ac26666, type: 3}
       propertyPath: m_Url
-      value: https://ECOFOODCHAIN.b-cdn.net/Video%20Lavorazione%20e%20Celle%202D/VideoFullOttimizzato.mp4
+      value: https://ECOFOODCHAIN.b-cdn.net/Video%20Lavorazione%20e%20Celle%202D/Video2DLavorazione.mp4
       objectReference: {fileID: 0}
     - target: {fileID: 5801124869564684167, guid: ea0724bd610884140b90e49c9ac26666, type: 3}
       propertyPath: m_LocalPosition.x
